@@ -30,8 +30,8 @@ a{color:#80011F}a:hover{color:#650018}
 .lg{transition:transform .2s}.lg:hover{transform:translateY(-2px)}
 .ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s}.ul:hover{background-size:100% 2px}
 .stphoto img{transition:transform .2s linear}
-@media (max-width:760px){.wrap{padding-left:20px;padding-right:20px}.nav-links{display:none !important}.h1{font-size:36px !important}.h2{font-size:29px !important}.heroimg-d{display:none !important}.heroimg-m{display:block !important}.herobox{justify-content:flex-end !important;padding-top:0 !important;padding-bottom:28px !important}.hide-m{display:none !important}.stats{gap:18px 28px !important}.ststick{height:670px !important}.lgrid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:4px 8px !important}.lgrid .lg{height:56px !important;padding:6px !important}.svc .ph{height:180px !important}.stwrap{flex-direction:column-reverse !important;gap:18px !important;align-items:stretch !important}.stphoto{flex:0 0 auto !important;height:300px !important}.aacgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:170px !important}.wide2{grid-column:span 2 !important}}
-@media (max-width:1100px) and (min-width:761px){.nav-links{display:none !important}.h1{font-size:40px !important}.herocol{max-width:330px !important}}
+@media (max-width:760px){.wrap{padding-left:20px;padding-right:20px}.h1{font-size:36px !important}.h2{font-size:29px !important}.heroimg-d{display:none !important}.heroimg-m{display:block !important}.herobox{justify-content:flex-end !important;padding-top:0 !important;padding-bottom:28px !important}.hide-m{display:none !important}.stats{gap:18px 28px !important}.ststick{height:670px !important}.lgrid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:4px 8px !important}.lgrid .lg{height:56px !important;padding:6px !important}.svc .ph{height:180px !important}.stwrap{flex-direction:column-reverse !important;gap:18px !important;align-items:stretch !important}.stphoto{flex:0 0 auto !important;height:300px !important}.aacgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:170px !important}.wide2{grid-column:span 2 !important}}
+@media (max-width:1100px) and (min-width:761px){.h1{font-size:40px !important}.herocol{max-width:330px !important}}
 @media (max-aspect-ratio:9/10){.chapL{align-items:flex-end !important;background:linear-gradient(to top, rgba(10,8,8,.85) 0%, rgba(10,8,8,.45) 40%, rgba(10,8,8,0) 68%) !important}.chapL .wrap{padding-bottom:48px}.stats .num{font-size:56px !important}.ch1{align-items:flex-end !important;padding-bottom:24px;box-sizing:border-box;background:linear-gradient(to top, rgba(245,239,228,.96) 0%, rgba(245,239,228,.88) 50%, rgba(245,239,228,0) 72%)}.ch1 .h1{font-size:32px !important}}
 @media (max-width:360px){.ch1 .h1{font-size:27px !important}.ch1 p{font-size:15px !important}}
 .jstep{padding:13px 0;border-top:1px solid rgba(255,255,255,.18);transition:opacity .3s}
@@ -67,19 +67,44 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
 
 <div style="width:100%">
 
-<header style="position:sticky; top:0; z-index:20; background:rgba(245,239,228,.94); backdrop-filter:blur(6px); border-bottom:1px solid #E3D9C8">
+<style>
+.hdr .wrap{flex-wrap:wrap}
+.nav-links{display:flex;gap:4px;font-size:16px;font-weight:500}
+.nav-links a{color:#1F1A17;text-decoration:none;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;white-space:nowrap;position:relative;transition:background .15s,color .15s}
+.nav-links a:hover{background:#EDE4D4}
+.nav-links a.on{color:#80011F;font-weight:700}
+.nav-links a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:#80011F;border-radius:2px}
+section[id]{scroll-margin-top:72px}
+@media (max-width:1100px){.hdr .wrap{height:auto !important;padding-top:10px;row-gap:2px}.nav-links{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;margin:0 -8px;padding-bottom:4px}.nav-links::-webkit-scrollbar{display:none}.nav-links a{font-size:15px;padding:0 10px}.pstage{height:calc(100vh - 124px) !important}section[id]{scroll-margin-top:124px}}
+.d3{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;justify-content:space-between;background:#80011F;color:#fff;border-radius:10px;padding:28px 32px;box-sizing:border-box}
+.d3 h2{margin:0 0 6px;font-size:28px;font-weight:700}
+.d3 p{margin:0;font-size:16px;line-height:1.65;color:#F3E6E8}
+.tymore,.gmore{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid #1F1A17;background:transparent;color:#1F1A17;font:inherit;font-size:16px;font-weight:600;cursor:pointer;margin-top:24px;transition:background .15s,color .15s}
+.tymore:hover,.gmore:hover{background:#1F1A17;color:#fff}
+.tymore{display:none}
+#tf-all:checked ~ .tygrid:not(.all) .ty:nth-child(n+7){display:none}
+#tf-all:checked ~ .tygrid:not(.all) ~ .tymore{display:inline-flex}
+#types details.qz>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+#types details.qz>summary::-webkit-details-marker{display:none}
+#types details.qz>summary h3{margin:0 !important}
+#types .qzgo{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#1F1A17;color:#fff;font-weight:600;font-size:15px}
+#types details.qz[open] .qzgo{background:transparent;color:#5E564E;border:1px solid #D8CCB8}
+#types details.qz[open]>summary{margin-bottom:12px}
+@media (max-width:600px){.d3{padding:22px 20px}.d3 h2{font-size:22px}}
+</style>
+<header class="hdr" style="position:sticky; top:0; z-index:20; background:rgba(245,239,228,.94); backdrop-filter:blur(6px); border-bottom:1px solid #E3D9C8">
   <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; gap:16px; height:68px">
     <a href="#process" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:#1F1A17">
       <img src="assets/569b07d5d4.png" alt="NTR sign" style="height:48px; width:auto">
       <span style="font-weight:700; font-size:18px; letter-spacing:2px">NEW TR SIGN</span>
     </a>
-    <nav class="nav-links" style="display:flex; gap:28px; font-size:16px; font-weight:500">
-      <a class="ul" href="#types" style="color:#1F1A17">ประเภทป้าย</a>
-      <a class="ul" href="#materials" style="color:#1F1A17">วัสดุ</a>
-      <a class="ul" href="#work" style="color:#1F1A17">ผลงาน</a>
-            <a class="ul" href="#clients" style="color:#1F1A17">ลูกค้า</a>
-      <a class="ul" href="/design-3d/" style="color:#1F1A17">ออกแบบป้าย 3D</a>
-      <a class="ul" href="#contact" style="color:#1F1A17">ติดต่อ</a>
+    <nav class="nav-links" aria-label="เมนู">
+      <a href="#design3d">ออกแบบ 3D</a>
+      <a href="#types">ประเภทป้าย</a>
+      <a href="#materials">วัสดุ</a>
+      <a href="#work">ผลงาน</a>
+      <a href="#clients">ลูกค้า</a>
+      <a href="#contact">ติดต่อ</a>
     </nav>
     <a class="btn" href="https://lin.ee/VweAJV2" style="background:#80011F; color:#fff; text-decoration:none; font-weight:600; font-size:15px; padding:0 20px; border-radius:6px; min-height:44px">ทัก LINE</a>
   </div>
@@ -113,7 +138,20 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
 </section>
 
 <!-- TYPES: sign-type guide so customers can name what they want -->
-<section id="types" style="padding:96px 0; background:#F5EFE4">
+<!-- 3D DESIGN -->
+<section id="design3d" style="padding:40px 0 0; background:#F5EFE4">
+  <div class="wrap">
+    <div class="d3">
+      <div style="flex:1 1 420px; min-width:0">
+        <h2><span style="white-space:nowrap">ยังนึกภาพป้ายไม่ออก?</span> <span style="white-space:nowrap">ลองออกแบบเองก่อน</span></h2>
+        <p>พิมพ์ชื่อร้าน เลือกชนิดป้ายและสี วางบนรูปหน้าร้านจริง ดูได้ทั้งกลางวันและกลางคืน ถูกใจแล้วส่งให้ทีมประเมินราคาทาง LINE</p>
+      </div>
+      <a class="btn" href="https://newrujipard.github.io/ntr-ops/sign3d/" target="_blank" rel="noopener" style="background:#FBF8F1; color:#80011F; text-decoration:none; font-weight:700; font-size:17px; padding:0 28px; border-radius:6px">เริ่มออกแบบป้าย 3D</a>
+    </div>
+  </div>
+</section>
+
+<section id="types" style="padding:72px 0 96px; background:#F5EFE4">
 <style>
 #types .tyhead{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
 #types .tyf{display:flex;flex-wrap:wrap;gap:8px}
@@ -195,13 +233,13 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
         <div class="ltt ltt-front"><p>หน้าตัวอักษรเป็นอะคริลิก ไฟ LED อยู่ข้างในแล้วส่องออกด้านหน้า ตัวหนังสือสว่างทั้งตัว อ่านง่ายจากระยะไกล</p><a href="#ty-front">ดูรูปงานจริงแบบนี้ →</a></div><div class="ltt ltt-halo"><p>หน้าตัวอักษรทึบ ไฟซ่อนอยู่ด้านหลัง ส่องกระทบผนังเป็นรัศมีรอบตัวอักษร แสงนุ่ม ดูหรู เหมาะกับผนังสีเรียบ</p><a href="#ty-halo">ดูรูปงานจริงแบบนี้ →</a></div><div class="ltt ltt-neon"><p>เส้นไฟดัดตามรูปตัวอักษร เห็นเป็นเส้นสว่างต่อเนื่อง สีสด เหมาะกับในร้าน คาเฟ่ บาร์</p><a href="#ty-neon">ดูรูปงานจริงแบบนี้ →</a></div><div class="ltt ltt-unlit"><p>ตัวอักษรทึบ สวยตอนกลางวัน ตอนกลางคืนต้องมีไฟสปอตไลท์ส่อง (แบบในรูป) ไม่อย่างนั้นจะมองไม่เห็น</p><a href="#ty-zinc">ดูรูปงานจริงแบบนี้ →</a></div>
       </div>
     </div>
-    <div class="qz" id="qz">
-      <div class="qzh"><h3>ยังไม่แน่ใจ? ตอบ 3 ข้อ เราช่วยเลือกให้</h3></div>
+    <details class="qz" id="qz">
+      <summary class="qzh"><h3>ยังไม่แน่ใจ? ตอบ 3 ข้อ เราช่วยเลือกให้</h3><span class="qzgo">เริ่มตอบ</span></summary>
       <div class="qzq"><div class="qzl">1. อยากให้ป้ายสว่างตอนกลางคืนไหม</div><div class="qzo" data-q="light"><button type="button" data-v="yes">อยากมีไฟ</button><button type="button" data-v="no">ไม่ต้องมีไฟ</button><button type="button" data-v="any">ยังไม่แน่ใจ</button></div></div>
       <div class="qzq"><div class="qzl">2. จะติดที่ไหน</div><div class="qzo" data-q="place"><button type="button" data-v="road">บนอาคาร / ริมถนน</button><button type="button" data-v="shop">หน้าร้าน / ในห้าง</button><button type="button" data-v="indoor">ผนังในออฟฟิศ / ในร้าน</button><button type="button" data-v="event">งานอีเวนต์ / ใช้ชั่วคราว</button></div></div>
       <div class="qzq"><div class="qzl">3. งบประมาณประมาณไหน</div><div class="qzo" data-q="budget"><button type="button" data-v="low">เน้นประหยัด</button><button type="button" data-v="mid">กลางๆ คุ้มค่า</button><button type="button" data-v="high">เน้นสวย พรีเมียม</button></div></div>
       <div class="qzr" id="qzr" aria-live="polite"></div>
-    </div>
+    </details>
     <input type="radio" name="tyf" id="tf-all" checked><input type="radio" name="tyf" id="tf-light"><input type="radio" name="tyf" id="tf-nolight"><input type="radio" name="tyf" id="tf-print">
     <div class="tyf" role="group" aria-label="กรองประเภทป้าย">
       <label for="tf-all">ทั้งหมด</label>
@@ -223,6 +261,7 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
 <article class="ty" id="ty-vinyl" data-k="vinyl" data-g="print"><div class="typh"><img src="assets/b6df118d19.jpg" alt="ไวนิล / แบ็คดรอป" loading="lazy"><span class="tytag">งานพิมพ์</span></div><div class="tyb"><h3>ไวนิล / แบ็คดรอป</h3><div class="tyen">Vinyl & Backdrop</div><p>งานพิมพ์อิงค์เจ็ทบนผ้าใบ ทำขนาดใหญ่หลายสิบเมตรได้ ผลิตเร็ว ต้นทุนต่ำ พร้อมทำโครงและติดตั้ง</p><p class="tyfit"><b>เหมาะกับ</b> สนามกีฬา หน้าโครงการ งานอีเวนต์ โปรโมชั่น</p><a class="tyq" href="https://lin.ee/VweAJV2">ถามราคา<span class="tyql">แบบนี้ทาง LINE</span></a></div></article>
 <article class="ty" id="ty-pp" data-k="pp" data-g="print"><div class="typh"><img src="assets/921f1c34af.jpg" alt="ป้าย PP Board" loading="lazy"><span class="tytag">งานพิมพ์</span></div><div class="tyb"><h3>ป้าย PP Board</h3><div class="tyen">PP Board</div><p>พิมพ์บนแผ่นพลาสติกลูกฟูก เบา กันน้ำ ราคาประหยัด คุ้มมากเมื่อสั่งจำนวนเยอะ</p><p class="tyfit"><b>เหมาะกับ</b> ป้ายตั้ง ป้ายบอกทาง ป้ายชั่วคราว</p><a class="tyq" href="https://lin.ee/VweAJV2">ถามราคา<span class="tyql">แบบนี้ทาง LINE</span></a></div></article>
     </div>
+    <button type="button" class="tymore">ดูป้ายอีก 6 แบบ</button>
   </div>
 </section>
 <!-- MATERIALS -->
@@ -276,7 +315,7 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
 <!-- CLIENTS -->
 <section id="clients" style="padding:72px 0; background:#FBF8F1">
   <div class="wrap">
-    <h2 class="h2" style="margin:0; font-size:38px; font-weight:700">ลูกค้ากว่า <span style="color:#80011F">150 องค์กร</span> ที่ไว้ใจให้เราทำป้าย</h2>
+    <h2 class="h2" style="margin:0; font-size:38px; font-weight:700"><span style="white-space:nowrap">ลูกค้ากว่า <span style="color:#80011F">150 องค์กร</span></span> <span style="white-space:nowrap">ส่งมอบแล้วกว่า <span style="color:#80011F">900 ป้าย</span></span></h2>
     <p style="margin:10px 0 32px; font-size:17px; color:#5E564E">ตัวอย่างบางส่วน จากร้านอาหาร คลินิก โรงแรม บริษัท ทีมฟุตบอล และศูนย์ฝึกการบิน</p>
     <div class="lgrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)); gap:6px 10px">
       
@@ -403,24 +442,14 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
     <p style="margin:0 0 24px; font-size:17px; line-height:1.7; color:#5E564E">กดที่รูปเพื่อดูภาพใหญ่ เห็นแบบไหนที่ชอบ แคปส่งมาทาง LINE ได้เลย</p>
     <div class="gcs" role="group" aria-label="กรองผลงาน"><button type="button" class="gc" data-f="all" aria-pressed="true">ทั้งหมด</button><button type="button" class="gc" data-f="b" aria-pressed="false">อาคารและป้ายเสา</button><button type="button" class="gc" data-f="f" aria-pressed="false">ร้านอาหารและบาร์</button><button type="button" class="gc" data-f="c" aria-pressed="false">คลินิกและออฟฟิศ</button><button type="button" class="gc" data-f="v" aria-pressed="false">ไวนิลและอีเวนต์</button><button type="button" class="gc" data-f="w" aria-pressed="false">เบื้องหลังผลิตและติดตั้ง</button></div>
     <div class="gg"><button type="button" class="gi" data-c="b" data-full="assets/b7727daa72.jpg" aria-label="ดูภาพใหญ่: ป้ายวงกลมบนอาคาร Asia Aviation Center"><img src="assets/35528b0d43.jpg" alt="ป้ายวงกลมบนอาคาร Asia Aviation Center" loading="lazy"></button><button type="button" class="gi" data-c="f" data-full="assets/6fab3febfe.jpg" aria-label="ดูภาพใหญ่: ป้ายไฟออกหน้า Suzuran"><img src="assets/bdfc404767.jpg" alt="ป้ายไฟออกหน้า Suzuran" loading="lazy"></button><button type="button" class="gi" data-c="c" data-full="assets/570f5e4c21.jpg" aria-label="ดูภาพใหญ่: ป้ายตัวอักษรไฟ Luzern Clinic"><img src="assets/5cf2a41236.jpg" alt="ป้ายตัวอักษรไฟ Luzern Clinic" loading="lazy"></button><button type="button" class="gi" data-c="v" data-full="assets/40f91c1123.jpg" aria-label="ดูภาพใหญ่: อัฒจันทร์ Police Tero FC ตกแต่งด้วยไวนิล"><img src="assets/2d85cc88ea.jpg" alt="อัฒจันทร์ Police Tero FC ตกแต่งด้วยไวนิล" loading="lazy"></button><button type="button" class="gi" data-c="w" data-full="assets/a765804cd9.jpg" aria-label="ดูภาพใหญ่: ยกป้ายด้วยรถกระเช้าขึ้นติดบนอาคาร"><img src="assets/1c63b3899b.jpg" alt="ยกป้ายด้วยรถกระเช้าขึ้นติดบนอาคาร" loading="lazy"></button><button type="button" class="gi" data-c="f" data-full="assets/9dc2d212cb.jpg" aria-label="ดูภาพใหญ่: ป้ายฉลุลายไฟออกหลัง ติดมันส์"><img src="assets/77f15aa6ef.jpg" alt="ป้ายฉลุลายไฟออกหลัง ติดมันส์" loading="lazy"></button><button type="button" class="gi" data-c="c" data-full="assets/78aac75f11.jpg" aria-label="ดูภาพใหญ่: ป้ายตัวอักษรไฟออกหน้า Emneo Clinic"><img src="assets/0dee5bb036.jpg" alt="ป้ายตัวอักษรไฟออกหน้า Emneo Clinic" loading="lazy"></button><button type="button" class="gi" data-c="b" data-full="assets/e72f877a27.jpg" aria-label="ดูภาพใหญ่: ป้ายเสา Asia Aviation Center"><img src="assets/65d5bb2a14.jpg" alt="ป้ายเสา Asia Aviation Center" loading="lazy"></button><button type="button" class="gi" data-c="f" data-full="assets/e973623d54.jpg" aria-label="ดูภาพใหญ่: ป้ายไฟออกหลัง JAV Omakase"><img src="assets/7f4c686eee.jpg" alt="ป้ายไฟออกหลัง JAV Omakase" loading="lazy"></button><button type="button" class="gi" data-c="c" data-full="assets/aae66e27c9.jpg" aria-label="ดูภาพใหญ่: ป้ายตัวอักษรไฟออกหลัง Emneo Clinic"><img src="assets/7179ff1bd7.jpg" alt="ป้ายตัวอักษรไฟออกหลัง Emneo Clinic" loading="lazy"></button><button type="button" class="gi" data-c="w" data-full="assets/465c4a2ee9.jpg" aria-label="ดูภาพใหญ่: ไฟ LED ภายในตัวอักษร"><img src="assets/65100737cf.jpg" alt="ไฟ LED ภายในตัวอักษร" loading="lazy"></button><button type="button" class="gi" data-c="v" data-full="assets/b2a5720c99.jpg" aria-label="ดูภาพใหญ่: ไวนิลแบ็คดรอป Police Tero FC"><img src="assets/07846d6efe.jpg" alt="ไวนิลแบ็คดรอป Police Tero FC" loading="lazy"></button><button type="button" class="gi" data-c="f" data-full="assets/31a12a64a0.jpg" aria-label="ดูภาพใหญ่: ป้ายไฟออกหลัง Le Bouchon"><img src="assets/88423923f8.jpg" alt="ป้ายไฟออกหลัง Le Bouchon" loading="lazy"></button><button type="button" class="gi" data-c="c" data-full="assets/307de98f06.jpg" aria-label="ดูภาพใหญ่: ป้ายตัวอักษรคลินิกเวชกรรม"><img src="assets/be61532d4b.jpg" alt="ป้ายตัวอักษรคลินิกเวชกรรม" loading="lazy"></button><button type="button" class="gi" data-c="w" data-full="assets/8aebb6a0d7.jpg" aria-label="ดูภาพใหญ่: ติดตั้งหน้าป้ายบนนั่งร้าน"><img src="assets/52f9005260.jpg" alt="ติดตั้งหน้าป้ายบนนั่งร้าน" loading="lazy"></button><button type="button" class="gi" data-c="f" data-full="assets/872246ffdc.jpg" aria-label="ดูภาพใหญ่: ป้ายกล่องไฟร้าน เนื้อแคมป์ไฟ"><img src="assets/96e4c6738b.jpg" alt="ป้ายกล่องไฟร้าน เนื้อแคมป์ไฟ" loading="lazy"></button><button type="button" class="gi" data-c="c" data-full="assets/1d763e3081.jpg" aria-label="ดูภาพใหญ่: ป้ายกล่องไฟคลินิกกายภาพบำบัด"><img src="assets/39af1ddff1.jpg" alt="ป้ายกล่องไฟคลินิกกายภาพบำบัด" loading="lazy"></button><button type="button" class="gi" data-c="b" data-full="assets/f24ad1ec8b.jpg" aria-label="ดูภาพใหญ่: ป้ายวงกลม Asia Aviation Center"><img src="assets/74c0e344ab.jpg" alt="ป้ายวงกลม Asia Aviation Center" loading="lazy"></button><button type="button" class="gi" data-c="f" data-full="assets/e9037ae4b6.jpg" aria-label="ดูภาพใหญ่: ป้ายตัวอักษรร้าน ติดมันส์"><img src="assets/9cf821bc4a.jpg" alt="ป้ายตัวอักษรร้าน ติดมันส์" loading="lazy"></button><button type="button" class="gi" data-c="v" data-full="assets/fe69241687.jpg" aria-label="ดูภาพใหญ่: ไวนิลรอบสนาม Police Tero FC"><img src="assets/58702fd599.jpg" alt="ไวนิลรอบสนาม Police Tero FC" loading="lazy"></button><button type="button" class="gi" data-c="c" data-full="assets/27c6b91f79.jpg" aria-label="ดูภาพใหญ่: ป้ายคลินิกเวชกรรม"><img src="assets/fb9fb00351.jpg" alt="ป้ายคลินิกเวชกรรม" loading="lazy"></button><button type="button" class="gi" data-c="w" data-full="assets/ebed2ce8a0.jpg" aria-label="ดูภาพใหญ่: ตัวอักษร ASIA ผลิตเสร็จก่อนส่ง"><img src="assets/21fba1ec4f.jpg" alt="ตัวอักษร ASIA ผลิตเสร็จก่อนส่ง" loading="lazy"></button><button type="button" class="gi" data-c="f" data-full="assets/506f9cc785.jpg" aria-label="ดูภาพใหญ่: ป้ายกล่องไฟ Le Bouchon"><img src="assets/7c676484be.jpg" alt="ป้ายกล่องไฟ Le Bouchon" loading="lazy"></button><button type="button" class="gi" data-c="c" data-full="assets/ba275fca95.jpg" aria-label="ดูภาพใหญ่: ป้ายโลโก้สแตนเลสไฟออกหลัง"><img src="assets/a63774cf11.jpg" alt="ป้ายโลโก้สแตนเลสไฟออกหลัง" loading="lazy"></button><button type="button" class="gi" data-c="f" data-full="assets/72ab27ac34.jpg" aria-label="ดูภาพใหญ่: ป้ายไฟออกหลัง Urban Music Bar"><img src="assets/72ab27ac34.jpg" alt="ป้ายไฟออกหลัง Urban Music Bar" loading="lazy"></button><button type="button" class="gi" data-c="b" data-full="assets/d905367186.jpg" aria-label="ดูภาพใหญ่: ติดตั้งป้าย VNT บนอาคาร"><img src="assets/d905367186.jpg" alt="ติดตั้งป้าย VNT บนอาคาร" loading="lazy"></button><button type="button" class="gi" data-c="w" data-full="assets/bdff58f472.jpg" aria-label="ดูภาพใหญ่: ทดสอบไฟป้าย PROMISE ในโรงงาน"><img src="assets/bdff58f472.jpg" alt="ทดสอบไฟป้าย PROMISE ในโรงงาน" loading="lazy"></button><button type="button" class="gi" data-c="c" data-full="assets/623eeb17fc.jpg" aria-label="ดูภาพใหญ่: ป้ายตัวอักษรอะคริลิก STECO"><img src="assets/623eeb17fc.jpg" alt="ป้ายตัวอักษรอะคริลิก STECO" loading="lazy"></button><button type="button" class="gi" data-c="f" data-full="assets/dcf6bd3f37.jpg" aria-label="ดูภาพใหญ่: ป้ายไฟนีออน MS Factory"><img src="assets/dcf6bd3f37.jpg" alt="ป้ายไฟนีออน MS Factory" loading="lazy"></button><button type="button" class="gi" data-c="v" data-full="assets/536e5bda93.jpg" aria-label="ดูภาพใหญ่: ตัวอักษรไฟปิงปองงานแต่ง"><img src="assets/536e5bda93.jpg" alt="ตัวอักษรไฟปิงปองงานแต่ง" loading="lazy"></button><button type="button" class="gi" data-c="w" data-full="assets/03c97f99e5.jpg" aria-label="ดูภาพใหญ่: กล่องไฟ AEON ก่อนส่ง"><img src="assets/03c97f99e5.jpg" alt="กล่องไฟ AEON ก่อนส่ง" loading="lazy"></button></div>
+    <button type="button" class="gmore"></button>
     <div style="margin-top:28px"><a class="btn" href="https://lin.ee/VweAJV2" style="background:#80011F; color:#fff; text-decoration:none; font-weight:700; font-size:17px; padding:0 26px; border-radius:6px">ส่งรูปหน้าร้านให้เราช่วยแนะนำ</a></div>
   </div>
   <dialog id="lb" aria-label="ภาพผลงาน"><img alt=""><div class="lbc"></div><button type="button" class="lbx" aria-label="ปิด">✕</button><button type="button" class="lbp" aria-label="ภาพก่อนหน้า">‹</button><button type="button" class="lbn" aria-label="ภาพถัดไป">›</button></dialog>
 </section>
 
 
-<!-- 3D + PROCESS -->
-<section style="padding:96px 0">
-  <div class="wrap">
-    <div style="display:flex; flex-wrap:wrap; gap:28px; align-items:center; justify-content:space-between; background:#80011F; color:#fff; border-radius:10px; padding:40px; box-sizing:border-box">
-      <div style="flex:1 1 420px; min-width:0">
-        <h2 class="h2" style="margin:0 0 10px; font-size:34px; font-weight:700">ยังนึกภาพป้ายไม่ออก? ลองออกแบบเองก่อน</h2>
-        <p style="margin:0; font-size:17px; line-height:1.7">ใส่ชื่อร้าน เลือกสีและชนิดป้าย หมุนดูแบบ 3D ได้ในมือถือ ถูกใจแล้วส่งให้ทีมประเมินราคาทาง LINE</p>
-      </div>
-      <a class="btn" href="/design-3d/" style="background:#FBF8F1; color:#80011F; text-decoration:none; font-weight:700; font-size:17px; padding:0 28px; border-radius:6px">เริ่มออกแบบป้าย 3D</a>
-    </div>
-      </div>
-</section>
+
 
 <!-- CONTACT -->
 <section id="contact" style="padding:96px 0 40px; background:#1F1A17; color:#fff">
@@ -441,7 +470,7 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
       <div><div style="color:#9a9a9a; font-size:14px">ติดตามผลงาน</div><div style="display:flex; gap:20px; flex-wrap:wrap"><a class="ul" href="https://facebook.com/NewTRsign" style="color:#fff">Facebook</a><a class="ul" href="https://instagram.com/newtr.sign" style="color:#fff">Instagram</a><a class="ul" href="https://tiktok.com/@newtrsign" style="color:#fff">TikTok</a></div></div>
     </div>
   </div>
-  <div class="wrap" style="margin-top:72px; padding-top:20px; border-top:1px solid #333; font-size:14px; color:#9a9a9a">มากกว่างานป้าย คือ งานที่ใส่ใจทุกรายละเอียด · © บริษัท นิว ทีอาร์ ซัพพลาย จำกัด (NEW TR SIGN) · ภาพขั้นตอนทำป้ายเป็นภาพเรนเดอร์ 3D · <a href="/privacy-policy/" style="color:#bdb3a7">นโยบายความเป็นส่วนตัว</a></div>
+  <div class="wrap" style="margin-top:72px; padding-top:20px; border-top:1px solid #333; font-size:14px; color:#9a9a9a">มากกว่างานป้าย คือ งานที่ใส่ใจทุกรายละเอียด · © บริษัท นิว ทีอาร์ ซัพพลาย จำกัด (NEW TR SIGN) · ภาพขั้นตอนทำป้ายเป็นภาพเรนเดอร์ 3D · <a href="privacy-policy/" style="color:#bdb3a7">นโยบายความเป็นส่วนตัว</a></div>
 </section>
 
 </div>
@@ -498,7 +527,18 @@ extras2() {
     btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
       a.href = 'https://line.me/R/oaMessage/%40newtr.sign/?text=' + encodeURIComponent(a.getAttribute('data-base') + ' สี' + b.getAttribute('data-c') + ' อยากสอบถามราคาครับ'); a.textContent = 'ถามราคา' + p.getAttribute('data-m') + ' สี' + b.getAttribute('data-c'); })); });
   const items = [...w.querySelectorAll('.gi')], chips = w.querySelectorAll('.gc');
-  chips.forEach(c => c.addEventListener('click', () => { const f = c.getAttribute('data-f'); chips.forEach(x => x.setAttribute('aria-pressed', x === c ? 'true' : 'false')); items.forEach(it => { it.hidden = !(f === 'all' || it.getAttribute('data-c') === f); }); }));
+  const more = w.querySelector('.gmore'); let gf = 'all', gopen = false; const LIM = 12;
+  const apply = () => { let n = 0, tot = 0; items.forEach(it => { const ok = gf === 'all' || it.getAttribute('data-c') === gf; if (ok) tot++; it.hidden = !ok || (!gopen && n >= LIM); if (ok && !it.hidden) n++; });
+    if (more) { more.hidden = gopen || tot <= LIM; more.textContent = 'ดูผลงานทั้งหมด ' + tot + ' ภาพ'; } };
+  if (more) more.addEventListener('click', () => { gopen = true; apply(); });
+  chips.forEach(c => c.addEventListener('click', () => { gf = c.getAttribute('data-f'); gopen = false; chips.forEach(x => x.setAttribute('aria-pressed', x === c ? 'true' : 'false')); apply(); })); apply();
+  const tg = document.querySelector('#types .tygrid'), tm = document.querySelector('#types .tymore');
+  if (tm && tg) tm.addEventListener('click', () => tg.classList.add('all'));
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#ty-"]'); if (a && tg) tg.classList.add('all'); });
+  const nl = [...document.querySelectorAll('.nav-links a[href^="#"]')], secs = nl.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  const spy = () => { const y = 140; let cur = -1; secs.forEach((sc, i) => { if (sc && sc.getBoundingClientRect().top <= y) cur = i; });
+    nl.forEach((a, i) => { const on = i === cur; if (on !== a.classList.contains('on')) { a.classList.toggle('on', on); if (on && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); } }); };
+  window.addEventListener('scroll', spy, { passive: true }); spy();
   const lb = document.getElementById('lb'), li = lb.querySelector('img'), lc = lb.querySelector('.lbc'); let cur = 0;
   const vis = () => items.filter(it => !it.hidden);
   const open = (it) => { const v = vis(); cur = v.indexOf(it); const im = it.querySelector('img'); li.src = it.getAttribute('data-full'); li.alt = im.alt; lc.textContent = im.alt; if (lb.showModal) { if (!lb.open) lb.showModal(); } else lb.setAttribute('open', ''); };
@@ -533,7 +573,7 @@ extras() {
       if (t.b.indexOf(A.budget) >= 0) v += 2;
       return { k: k, v: v }; }).sort((a, b) => b.v - a.v);
     const top = sc.filter(x => x.v >= 6).slice(0, 3); const pick = top.length ? top : sc.slice(0, 2);
-    clear(); grid.classList.add('qzon'); pick.forEach(x => { const c = document.getElementById('ty-' + x.k); if (c) c.classList.add('hit'); });
+    clear(); grid.classList.add('qzon', 'all'); pick.forEach(x => { const c = document.getElementById('ty-' + x.k); if (c) c.classList.add('hit'); });
     const all = document.getElementById('tf-all'); if (all) all.checked = true;
     const msg = 'สวัสดีครับ สนใจทำป้าย: ' + L.light[A.light] + ', ' + L.place[A.place] + ', ' + L.budget[A.budget] + '. แบบที่สนใจ: ' + pick.map(x => N[x.k]).join(' / ');
     res.innerHTML = '<b class="qzt">แบบที่น่าจะเหมาะกับคุณ</b><div class="qzpick">' + pick.map(x => '<a href="#ty-' + x.k + '">' + N[x.k] + '</a>').join('') + '</div>' +
