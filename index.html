@@ -99,11 +99,11 @@ section[id]{scroll-margin-top:72px}
       <span style="font-weight:700; font-size:18px; letter-spacing:2px">NEW TR SIGN</span>
     </a>
     <nav class="nav-links" aria-label="เมนู">
-      <a href="#design3d">ออกแบบ 3D</a>
       <a href="#types">ประเภทป้าย</a>
       <a href="#materials">วัสดุ</a>
-      <a href="#work">ผลงาน</a>
+      <a href="#design3d">ออกแบบ 3D</a>
       <a href="#clients">ลูกค้า</a>
+      <a href="#work">ผลงาน</a>
       <a href="#contact">ติดต่อ</a>
     </nav>
     <a class="btn" href="https://lin.ee/VweAJV2" style="background:#80011F; color:#fff; text-decoration:none; font-weight:600; font-size:15px; padding:0 20px; border-radius:6px; min-height:44px">ทัก LINE</a>
@@ -138,20 +138,9 @@ section[id]{scroll-margin-top:72px}
 </section>
 
 <!-- TYPES: sign-type guide so customers can name what they want -->
-<!-- 3D DESIGN -->
-<section id="design3d" style="padding:40px 0 0; background:#F5EFE4">
-  <div class="wrap">
-    <div class="d3">
-      <div style="flex:1 1 420px; min-width:0">
-        <h2><span style="white-space:nowrap">ยังนึกภาพป้ายไม่ออก?</span> <span style="white-space:nowrap">ลองออกแบบเองก่อน</span></h2>
-        <p>พิมพ์ชื่อร้าน เลือกชนิดป้ายและสี วางบนรูปหน้าร้านจริง ดูได้ทั้งกลางวันและกลางคืน ถูกใจแล้วส่งให้ทีมประเมินราคาทาง LINE</p>
-      </div>
-      <a class="btn" href="https://newrujipard.github.io/ntr-ops/sign3d/" target="_blank" rel="noopener" style="background:#FBF8F1; color:#80011F; text-decoration:none; font-weight:700; font-size:17px; padding:0 28px; border-radius:6px">เริ่มออกแบบป้าย 3D</a>
-    </div>
-  </div>
-</section>
 
-<section id="types" style="padding:72px 0 96px; background:#F5EFE4">
+
+<section id="types" style="padding:96px 0; background:#F5EFE4">
 <style>
 #types .tyhead{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
 #types .tyf{display:flex;flex-wrap:wrap;gap:8px}
@@ -313,6 +302,18 @@ section[id]{scroll-margin-top:72px}
 
 
 <!-- CLIENTS -->
+<!-- 3D DESIGN -->
+<section id="design3d" style="padding:56px 0; background:#F5EFE4">
+  <div class="wrap">
+    <div class="d3">
+      <div style="flex:1 1 420px; min-width:0">
+        <h2><span style="white-space:nowrap">ยังนึกภาพป้ายไม่ออก?</span> <span style="white-space:nowrap">ลองออกแบบเองก่อน</span></h2>
+        <p>พิมพ์ชื่อร้าน เลือกชนิดป้ายและสี วางบนรูปหน้าร้านจริง ดูได้ทั้งกลางวันและกลางคืน ถูกใจแล้วส่งให้ทีมประเมินราคาทาง LINE</p>
+      </div>
+      <a class="btn" href="https://newrujipard.github.io/ntr-ops/sign3d/" target="_blank" rel="noopener" style="background:#FBF8F1; color:#80011F; text-decoration:none; font-weight:700; font-size:17px; padding:0 28px; border-radius:6px">เริ่มออกแบบป้าย 3D</a>
+    </div>
+  </div>
+</section>
 <section id="clients" style="padding:72px 0; background:#FBF8F1">
   <div class="wrap">
     <h2 class="h2" style="margin:0; font-size:38px; font-weight:700"><span style="white-space:nowrap">ลูกค้ากว่า <span style="color:#80011F">150 องค์กร</span></span> <span style="white-space:nowrap">ส่งมอบแล้วกว่า <span style="color:#80011F">900 ป้าย</span></span></h2>
@@ -446,6 +447,49 @@ section[id]{scroll-margin-top:72px}
     <div style="margin-top:28px"><a class="btn" href="https://lin.ee/VweAJV2" style="background:#80011F; color:#fff; text-decoration:none; font-weight:700; font-size:17px; padding:0 26px; border-radius:6px">ส่งรูปหน้าร้านให้เราช่วยแนะนำ</a></div>
   </div>
   <dialog id="lb" aria-label="ภาพผลงาน"><img alt=""><div class="lbc"></div><button type="button" class="lbx" aria-label="ปิด">✕</button><button type="button" class="lbp" aria-label="ภาพก่อนหน้า">‹</button><button type="button" class="lbn" aria-label="ภาพถัดไป">›</button></dialog>
+<dialog id="lq" aria-labelledby="lqh">
+<style>
+#lq{border:0;padding:0;border-radius:14px;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:#FBF8F1;color:#1F1A17;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#lq::backdrop{background:rgba(20,16,14,.55)}
+#lq[open]{display:flex;flex-direction:column}#lq .lqin{padding:24px 24px 8px;overflow:auto;flex:1 1 auto;min-height:0;box-sizing:border-box}#lq .lqf{flex:0 0 auto;padding:10px 24px 12px;border-top:1px solid #E3D9C8;background:#FBF8F1}#lq .lqf .lqgo{margin-top:0}
+#lq h3{margin:0 40px 4px 0;font-size:22px;font-weight:700}
+#lq .lqs{margin:0 0 14px;font-size:15px;color:#5E564E;line-height:1.6}
+#lq .lqx{position:absolute;z-index:2;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer;color:#5E564E;border-radius:8px}
+#lq .lqq{padding:12px 0;border-top:1px solid #E3D9C8}
+#lq .lql{font-size:15px;font-weight:600;margin-bottom:8px}
+#lq .lql small{font-weight:400;color:#6B635B}
+#lq .lqo{display:flex;flex-wrap:wrap;gap:6px}
+#lq .lqo button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #D8CCB8;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:#1F1A17}
+#lq .lqo button[aria-pressed=true]{background:#1F1A17;color:#fff;border-color:#1F1A17}
+#lq input[type=text]{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #D8CCB8;border-radius:8px;padding:0 12px;font:inherit;font-size:16px;background:#fff}
+#lq textarea{width:100%;box-sizing:border-box;border:1px solid #D8CCB8;border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;line-height:1.6;background:#F5EFE4;resize:vertical;min-height:110px}
+#lq .lqgo{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:12px;border:0;border-radius:10px;background:#80011F;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+#lq .lqgo:hover{background:#650018}
+#lq .lqhint{margin:10px 0 0;font-size:13px;color:#5E564E;line-height:1.6}
+#lq .lqskip{display:block;margin:8px auto 0;background:none;border:0;color:#5E564E;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:40px}
+#lq .lqok{display:none;margin-bottom:8px;padding:10px 12px;border-radius:8px;background:#E8F3EC;color:#1B5E3A;font-size:14px}
+@media (max-width:600px){#lq{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:14px 14px 0 0;max-height:92vh}#lq .lqin{padding:18px 16px 8px}#lq .lqf{padding:10px 16px 10px}#lq .lqo button{min-height:38px;padding:0 12px}#lq .lqq{padding:10px 0}#lq h3{font-size:20px}}
+</style>
+<div class="lqin">
+  <button type="button" class="lqx" aria-label="ปิด">✕</button>
+  <h3 id="lqh">ก่อนทัก LINE ตอบสั้นๆ 4 ข้อ</h3>
+  <p class="lqs">กดเลือกได้เลย ระบบจะเขียนข้อความให้ แอดไลน์แล้ววางในแชทได้ทันที ทีมจะประเมินราคาได้เร็วขึ้น</p>
+  <div class="lqq"><div class="lql">1. อยากทำป้ายแบบไหน</div><div class="lqo" data-k="type"><button type="button">ตัวอักษรมีไฟ</button><button type="button">ตัวอักษรไม่มีไฟ</button><button type="button">กล่องไฟ</button><button type="button">นีออนเฟล็กซ์</button><button type="button">ป้ายกัดกรด</button><button type="button">ไวนิล / แบ็คดรอป</button><button type="button">ยังไม่แน่ใจ ให้ช่วยแนะนำ</button></div></div>
+  <div class="lqq"><div class="lql">2. ติดที่ไหน</div><div class="lqo" data-k="place"><button type="button">บนอาคาร / ริมถนน</button><button type="button">หน้าร้าน / ในห้าง</button><button type="button">ผนังในร้าน / ออฟฟิศ</button><button type="button">งานอีเวนต์ / ชั่วคราว</button></div></div>
+  <div class="lqq"><div class="lql">3. อยากได้เมื่อไหร่</div><div class="lqo" data-k="when"><button type="button">ด่วน ภายใน 2 สัปดาห์</button><button type="button">ภายใน 1 เดือน</button><button type="button">ไม่รีบ กำลังหาข้อมูล</button></div></div>
+  <div class="lqq"><div class="lql">4. มีโลโก้หรือแบบแล้วไหม</div><div class="lqo" data-k="logo"><button type="button">มีไฟล์โลโก้แล้ว</button><button type="button">มีแค่รูปโลโก้</button><button type="button">ยังไม่มี อยากให้ช่วยออกแบบ</button></div></div>
+  <div class="lqq"><div class="lql">ขนาดและพื้นที่ติดตั้ง <small>(ไม่ใส่ก็ได้)</small></div><input type="text" id="lqsz" placeholder="เช่น กว้าง 3 ม. · บางนา กทม."></div>
+  <div class="lqq"><div class="lql">ข้อความที่จะส่ง <small>(แก้ได้)</small></div><textarea id="lqtx" aria-label="ข้อความที่จะส่งทาง LINE"></textarea>
+    <p class="lqhint">ถ้ามีรูปหน้าร้านหรือรูปป้ายที่ชอบ ส่งตามในแชทได้เลยครับ</p>
+  </div>
+</div>
+<div class="lqf">
+    <div class="lqok" role="status"></div>
+    <button type="button" class="lqgo">คัดลอกข้อความ แล้วเปิด LINE</button>
+    <button type="button" class="lqskip">ข้าม ไปที่ LINE เลย</button>
+</div>
+</dialog>
+
 </section>
 
 
@@ -483,7 +527,7 @@ componentDidMount() {
   this._rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const load = (key, ids) => { if (this._imgs[key]) return; this._imgs[key] = ids.map((id, i) => { const im = new Image(); im.decoding = 'async'; im.src = 'assets/' + id; im.onload = () => { this._f = -1; }; return im; }); };
   this._pick = () => { const mob = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.9; const key = mob ? 'm' : 'd'; load(key, mob ? M : D); return { key: key, w: mob ? 720 : 1280, h: mob ? 900 : 720 }; };
-  const tick = () => { this._raf = requestAnimationFrame(tick); this.frame(); this.process(); this.story(); this.extras(); this.extras2(); };
+  const tick = () => { this._raf = requestAnimationFrame(tick); this.frame(); this.process(); this.story(); this.extras(); this.extras2(); this.extras3(); };
   tick();
 }
 frame() {
@@ -520,6 +564,41 @@ frame() {
   const cnt = c((p - 0.24) / 0.12), e = 1 - Math.pow(1 - cnt, 3);
   const j = document.getElementById('cntJobs'), o = document.getElementById('cntOrg');
   if (j) j.textContent = String(Math.round(900 * e)); if (o) o.textContent = String(Math.round(150 * e));
+}
+extras3() {
+  if (this._x3) return; const d = document.getElementById('lq'); if (!d) return; this._x3 = true;
+  const ADD = 'https://lin.ee/VweAJV2', tx = d.querySelector('#lqtx'), sz = d.querySelector('#lqsz'), ok = d.querySelector('.lqok');
+  const A = { type: '', place: '', when: '', logo: '' }; let ctx = '', dirty = false;
+  const build = () => { const L = ['สวัสดีครับ สนใจทำป้ายครับ'];
+    if (ctx) L.push('แบบที่ดูจากเว็บ: ' + ctx);
+    if (A.type) L.push('ประเภทป้าย: ' + A.type); if (A.place) L.push('ติดที่: ' + A.place);
+    if (A.when) L.push('ต้องการใช้: ' + A.when); if (A.logo) L.push('โลโก้/แบบ: ' + A.logo);
+    if (sz.value.trim()) L.push('ขนาด/พื้นที่: ' + sz.value.trim());
+    L.push('(จะส่งรูปหน้างานตามมาครับ)'); return L.join('\n'); };
+  const upd = () => { if (!dirty) tx.value = build(); };
+  d.querySelectorAll('.lqo').forEach(g => { const k = g.getAttribute('data-k'); g.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); A[k] = on ? b.textContent : ''; upd(); }); }); });
+  sz.addEventListener('input', upd); tx.addEventListener('input', () => { dirty = true; });
+  const copy = (t) => { try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(() => true, () => fb(t)); } catch (e) {} return Promise.resolve(fb(t)); };
+  const fb = (t) => { try { tx.value = t; tx.focus(); tx.select(); return document.execCommand('copy'); } catch (e) { return false; } };
+  const go = () => { const w = window.open(ADD, '_blank'); if (w) { try { w.opener = null; } catch (e) {} } else location.href = ADD; };
+  d.querySelector('.lqgo').addEventListener('click', () => { const t = tx.value; copy(t).then(r => { ok.style.display = 'block'; ok.textContent = r ? 'คัดลอกแล้ว ✓ แอดเพื่อน @newtr.sign แล้วกดค้างในช่องแชท เลือก "วาง" ส่งรูปหน้างานตามมาได้เลย' : 'คัดลอกอัตโนมัติไม่ได้ กดค้างที่ข้อความด้านบนเพื่อคัดลอก แล้วแอดไลน์ @newtr.sign'; setTimeout(go, r ? 500 : 2500); }); });
+  d.querySelector('.lqskip').addEventListener('click', go);
+  d.querySelector('.lqx').addEventListener('click', () => d.close());
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  const guess = (t) => { const M = [['กล่องไฟ','กล่องไฟ'],['นีออน','นีออนเฟล็กซ์'],['กัดกรด','ป้ายกัดกรด'],['ไวนิล','ไวนิล / แบ็คดรอป'],['PP','ไวนิล / แบ็คดรอป'],['ไฟออก','ตัวอักษรมีไฟ'],['ปิงปอง','ตัวอักษรมีไฟ'],['ซิงค์','ตัวอักษรไม่มีไฟ'],['อะคริลิก','ตัวอักษรไม่มีไฟ'],['สแตนเลส','ตัวอักษรไม่มีไฟ']];
+    for (const m of M) if (t.indexOf(m[0]) >= 0) return m[1]; return ''; };
+  const open = (a) => { ctx = ''; let pre = '';
+    const card = a.closest('.ty'), mp = a.closest('.mp');
+    if (card) { const h = card.querySelector('h3'); ctx = h ? h.textContent.trim() : ''; }
+    else if (mp) { const sel = mp.querySelector('.msw[aria-pressed=true]'); ctx = mp.getAttribute('data-m') + (sel ? ' สี' + sel.getAttribute('data-c') : ''); }
+    else if (a.classList.contains('qzline')) { ctx = [...document.querySelectorAll('#qzr .qzpick a')].map(x => x.textContent).join(' / '); }
+    pre = guess(ctx);
+    d.querySelectorAll('.lqo[data-k=type] button').forEach(b => { const on = !!pre && b.textContent === pre; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    A.type = pre; dirty = false; ok.style.display = 'none'; upd();
+    if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); };
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href*="lin.ee/VweAJV2"],a[href*="line.me/R/oaMessage"]'); if (!a) return; e.preventDefault(); open(a); }, true);
 }
 extras2() {
   if (this._x2) return; const w = document.getElementById('work'), m = document.getElementById('materials'); if (!w || !m) return; this._x2 = true;
