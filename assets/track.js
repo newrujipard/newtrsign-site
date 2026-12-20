@@ -35,11 +35,12 @@
     try { if (navigator.sendBeacon && navigator.sendBeacon(EP, new Blob([b], { type: 'text/plain' }))) return; } catch (z) {}
     try { fetch(EP, { method: 'POST', body: b, mode: 'no-cors', keepalive: true }); } catch (z) {}
   }
-  send('pv');
+  send('pv'); window.ntrTrack = send;
   function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80) : ''; }
   function lineLabel(a) {
     var c = a.closest('.ty'); if (c) return 'ป้าย: ' + txt(c.querySelector('h3'));
     var m = a.closest('.mp'); if (m) { var sw = m.querySelector('.msw[aria-pressed=true]'); return 'วัสดุ: ' + (m.getAttribute('data-m') || '') + (sw ? ' ' + sw.getAttribute('data-c') : ''); }
+    if (a.closest('#ltsim')) { var su = document.querySelector('#ltsim .ltsum'); return 'ตัวจำลอง: ' + txt(su); }
     if (a.closest('#qz')) return 'ผลแบบทดสอบ';
     if (a.closest('header')) return 'ปุ่มบนสุด';
     if (a.closest('#process')) return 'จอแรก';
