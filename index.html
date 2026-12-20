@@ -866,7 +866,7 @@ ltsim() {
   }
   function summary() {
     var t = S.type, s;
-    if (t === 'front') s = 'ตัวอักษรไฟออกหน้า ขอบ' + (S.front.edge === 'zinc' ? 'ซิงค์ทำสี' + zl() : 'อะคริลิก') + ' ไฟสี' + LT[S.front.light][0];
+    if (t === 'front') s = 'ตัวอักษรไฟออกหน้า ขอบ' + (S.front.edge === 'zinc' ? 'ซิงค์ทำสี ' + zl() : 'อะคริลิก') + ' ไฟสี' + LT[S.front.light][0];
     else if (t === 'halo') { var a = S.halo; s = 'ตัวอักษรไฟออกหลัง ' + (a.mat === 'ss' ? 'สแตนเลส' + SS[a.ss][0] + (a.fin === 'mirror' ? 'เงา' : ' HL') : 'ซิงค์ทำสี ' + zl()) + (a.mount === 'pin' ? ' ขาหมุดลอย' : ' รองหลังอะคริลิก') + ' ไฟ' + HL[a.light][0]; }
     else if (t === 'neon') s = 'ป้ายไฟนีออนเฟล็กซ์ สี ' + NE[S.neon.color][0] + ' บนอะคริลิกใส';
     else { var u = S.unlit; s = 'ตัวอักษรไม่มีไฟ ' + (u.mat === 'ss' ? 'สแตนเลส' + SS[u.ss][0] + (u.fin === 'mirror' ? 'เงา' : ' HL') : u.mat === 'zinc' ? 'ซิงค์ทำสี ' + zl() : u.mat === 'ac' ? 'อะคริลิก' + AC[u.ac][0] + ' หนา ' + u.aw + ' มม.' : 'พลาสวูด หนา ' + u.pw + ' มม.'); }
