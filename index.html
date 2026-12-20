@@ -930,18 +930,18 @@ ltsim() {
     var emis = mk(), eg = cx2(emis), pre = mk(), pg = cx2(pre), d, s2, ty = S.type;
 
     if (ty === 'front') {
-      var o = S.front, lt = LT[o.light], acr = o.edge === 'acrylic'; d = 5 * PXCM * K; s2 = sil(mask, d);
+      var o = S.front, lt = LT[o.light], acr = o.edge === 'acrylic'; d = (acr ? 3 : 5) * PXCM * K; s2 = sil(mask, d);
       var retTex = acr ? null : painted(o.ret === 'white' ? '#E9E8E4' : '#202022');
       var er = erode(mask, 2.6), inner = erode(mask, 7), lit = night ? lt[1] : mix(lt[1], lt[3], .18);
       if (!night) dropShadow(pg, s2, 10, 15, 16, .3);
-      if (night) { glow(wlg, s2, lt[2], 200, .4); glow(wlg, s2, lt[2], 60, acr ? .7 : .35); }
+      if (night) { glow(wlg, s2, lt[2], 200, .4); glow(wlg, s2, lt[2], 60, acr ? .55 : .35); }
       if (!acr) { body(lg, mask, null, retTex, d); if (night) { glow(llg, s2, lt[2], 24, .9); glow(llg, s2, lt[2], 60, .5); } }
-      else { var sideC = mix(lit, lt[2], .12); body(eg, mask, null, tint(mask, sideC), d, tint(mask, mix(sideC, lt[2], .3))); }
+      else { var sideC = mix(lit, lt[2], .3); body(eg, mask, null, tint(mask, sideC), d, tint(mask, mix(sideC, lt[2], .3))); }
       // face: lit acrylic, brightest in the middle
       eg.drawImage(tint(mask, mix(lit, lt[2], .22)), 0, 0);
       glow(eg, er, lit, 5, 1, 0, 0, 'source-over'); eg.drawImage(tint(inner, lit), 0, 0);
       if (!acr) { var trim = mk(), tg = cx2(trim); tg.drawImage(mask, 0, 0); tg.globalCompositeOperation = 'destination-out'; tg.drawImage(er, 0, 0); eg.drawImage(tint(trim, o.ret === 'white' ? (night ? '#C9C9C6' : '#F1F0EC') : '#1A1A1C'), 0, 0); }
-      if (night) { glow(eg, mask, lt[2], 6, acr ? .6 : .4); glow(eg, acr ? s2 : mask, lt[2], acr ? 26 : 22, acr ? .7 : .3); if (acr) glow(eg, s2, lt[2], 70, .4); }
+      if (night) { glow(eg, mask, lt[2], 6, .4); glow(eg, acr ? s2 : mask, lt[2], acr ? 20 : 22, acr ? .45 : .3); if (acr) glow(eg, s2, lt[2], 60, .3); }
       else { glow(eg, acr ? s2 : mask, lt[2], 10, acr ? .45 : .25); if (acr) glow(eg, s2, lt[2], 28, .25); }
     } else if (ty === 'halo') {
       var h = S.halo, lc = HL[h.light][1]; d = 4 * PXCM * K;
