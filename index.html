@@ -242,7 +242,7 @@ section[id]{scroll-margin-top:72px}
     </div>
 
     <div class="lt" id="ltsim"><div class="ltmain">
-      <div class="ltph"><canvas role="img" aria-label="ภาพจำลองป้ายตัวอักษร"></canvas><div class="ltdn" role="group" aria-label="เวลา"><button type="button" data-dn="d" aria-pressed="false">กลางวัน</button><button type="button" data-dn="n" aria-pressed="true">กลางคืน</button></div><span class="ltnote">ภาพจำลองเพื่อเทียบแบบ สีและผิวจริงต่างไปตามแสงหน้างาน</span></div>
+      <div class="ltph"><canvas role="img" aria-label="ภาพจำลองป้ายตัวอักษร"></canvas><div class="ltdn" role="group" aria-label="เวลา"><button type="button" data-dn="d" aria-pressed="true">กลางวัน</button><button type="button" data-dn="n" aria-pressed="false">กลางคืน</button></div><span class="ltnote">ภาพจำลองเพื่อเทียบแบบ สีและผิวจริงต่างไปตามแสงหน้างาน</span></div>
       <div class="ltside">
         <h3>ลองแต่งป้ายของคุณ</h3>
         <p class="ltsub">พิมพ์ชื่อร้าน เลือกแบบไฟ วัสดุ และสี ดูผลได้ทันที</p>
@@ -821,7 +821,7 @@ ltsim() {
   var PW = [5, 10, 15, 20], AW = [3, 5, 10, 15];
   var WL = { white: ['ผนังขาว', '#E7E3DC'], concrete: ['ปูนเปลือย', '#A8A49D'], dark: ['ผนังสีเข้ม', '#34302C'] };
 
-  var S = { type: 'front', text: 'NEW TR SIGN', night: true, wall: 'concrete',
+  var S = { type: 'front', text: 'NEW TR SIGN', night: false, wall: 'concrete',
     front: { edge: 'zinc', light: 'white', ret: 'white' },
     halo: { mat: 'ss', zinc: 'black', ss: 'gold', fin: 'hl', mount: 'pin', light: 'warm' },
     neon: { color: 'red' },
@@ -865,6 +865,7 @@ ltsim() {
   }
   function textMask(L, text, weight) { var c = mk(), g = cx2(c); g.font = weight + ' ' + L.s + 'px ' + FONT; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(text, L.cx, L.base); return c; }
   function sil(mask, d) { var c = mk(), g = cx2(c); for (var i = 0; i <= d; i++) g.drawImage(mask, i * DX, i * DY); return c; }
+  function erode(mask, r) { var c = mk(), g = cx2(c); g.drawImage(mask, 0, 0); g.globalCompositeOperation = 'destination-in'; [[r, 0], [-r, 0], [0, r], [0, -r], [r * .7, r * .7], [-r * .7, -r * .7], [r * .7, -r * .7], [-r * .7, r * .7]].forEach(function (q) { g.drawImage(mask, q[0], q[1]); }); return c; }
   function rim(mask, ox, oy) { var c = mk(), g = cx2(c); g.drawImage(mask, 0, 0); g.globalCompositeOperation = 'destination-out'; g.drawImage(mask, ox, oy); return c; }
   function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   function panelBox(bb, pad) { return { x: bb.x - pad, y: bb.y - pad * .8, w: bb.w + pad * 2, h: bb.h + pad * 1.6 }; }
@@ -924,25 +925,24 @@ ltsim() {
     var t = (S.text || '').trim() || 'NEW TR SIGN', L = layout(t), bb = L.bb, night = S.night;
     var mask = textMask(L, t, 800), scene = mk(), sg = cx2(scene);
     var wl = mk(), wg = cx2(wl); wg.drawImage(wall(S.wall), 0, 0); if (!night) sunlight(wg);
-    var WLm = night ? lightBase(S.wall === 'dark' ? '#202126' : '#16171B') : null, wlg = WLm && cx2(WLm);
-    var layer = mk(), lg = cx2(layer), LLm = night ? lightBase('#1C1D21') : null, llg = LLm && cx2(LLm);
+    var WLm = night ? lightBase(S.wall === 'dark' ? '#33353C' : '#2A2C33') : null, wlg = WLm && cx2(WLm);
+    var layer = mk(), lg = cx2(layer), LLm = night ? lightBase('#31333A') : null, llg = LLm && cx2(LLm);
     var emis = mk(), eg = cx2(emis), pre = mk(), pg = cx2(pre), d, s2, ty = S.type;
 
     if (ty === 'front') {
-      var o = S.front, lt = LT[o.light]; d = 6 * PXCM * K; s2 = sil(mask, d);
-      var faceDay = o.light === 'red' || o.light === 'blue' ? gloss(lt[3], bb) : gloss(lt[3], bb);
-      var retTex = o.edge === 'zinc' ? painted(o.ret === 'white' ? '#E9E8E4' : '#202022') : gloss(mix(lt[3], '#ffffff', .25), bb);
-      if (!night) { dropShadow(pg, s2, 10, 15, 16, .32); body(lg, mask, faceDay, retTex, d); hilite(lg, mask, .55); }
-      else {
-        glow(wlg, s2, lt[2], 200, .4); glow(wlg, s2, lt[2], 60, o.edge === 'acrylic' ? .5 : .35);
-        if (o.edge === 'zinc') { body(lg, mask, null, retTex, d); glow(llg, s2, lt[2], 24, .9); glow(llg, s2, lt[2], 60, .5); }
-        else { body(eg, mask, null, tint(mask, mix(lt[2], '#000000', .42)), d, tint(mask, mix(lt[2], '#000000', .72))); }
-        eg.drawImage(tint(mask, lt[1]), 0, 0);
-        var fg = mk(), fgg = cx2(fg), gr = fgg.createLinearGradient(0, bb.y, 0, bb.y + bb.h); gr.addColorStop(0, 'rgba(255,255,255,.0)'); gr.addColorStop(1, rgba('#000000', .06)); fgg.fillStyle = gr; fgg.fillRect(0, 0, W, H);
-        eg.drawImage(clipTo(fg, mask), 0, 0);
-        glow(eg, mask, lt[2], 5, .45); glow(eg, mask, lt[2], 30, .35);
-        if (o.edge === 'acrylic') { glow(eg, s2, lt[2], 36, .35, 4, 6); }
-      }
+      var o = S.front, lt = LT[o.light], acr = o.edge === 'acrylic'; d = 5 * PXCM * K; s2 = sil(mask, d);
+      var retTex = acr ? null : painted(o.ret === 'white' ? '#E9E8E4' : '#202022');
+      var er = erode(mask, 2.6), inner = erode(mask, 7), lit = night ? lt[1] : mix(lt[1], lt[3], .18);
+      if (!night) dropShadow(pg, s2, 10, 15, 16, .3);
+      if (night) { glow(wlg, s2, lt[2], 200, .4); glow(wlg, s2, lt[2], 60, acr ? .7 : .35); }
+      if (!acr) { body(lg, mask, null, retTex, d); if (night) { glow(llg, s2, lt[2], 24, .9); glow(llg, s2, lt[2], 60, .5); } }
+      else { var sideC = mix(lit, lt[2], .12); body(eg, mask, null, tint(mask, sideC), d, tint(mask, mix(sideC, lt[2], .3))); }
+      // face: lit acrylic, brightest in the middle
+      eg.drawImage(tint(mask, mix(lit, lt[2], .22)), 0, 0);
+      glow(eg, er, lit, 5, 1, 0, 0, 'source-over'); eg.drawImage(tint(inner, lit), 0, 0);
+      if (!acr) { var trim = mk(), tg = cx2(trim); tg.drawImage(mask, 0, 0); tg.globalCompositeOperation = 'destination-out'; tg.drawImage(er, 0, 0); eg.drawImage(tint(trim, o.ret === 'white' ? (night ? '#C9C9C6' : '#F1F0EC') : '#1A1A1C'), 0, 0); }
+      if (night) { glow(eg, mask, lt[2], 6, acr ? .6 : .4); glow(eg, acr ? s2 : mask, lt[2], acr ? 26 : 22, acr ? .7 : .3); if (acr) glow(eg, s2, lt[2], 70, .4); }
+      else { glow(eg, acr ? s2 : mask, lt[2], 10, acr ? .45 : .25); if (acr) glow(eg, s2, lt[2], 28, .25); }
     } else if (ty === 'halo') {
       var h = S.halo, lc = HL[h.light][1]; d = 4 * PXCM * K;
       var face = h.mat === 'zinc' ? painted(ZN[h.zinc][1]) : (h.fin === 'mirror' ? mirror(h.ss, bb) : brushed(h.ss, bb));
@@ -952,6 +952,7 @@ ltsim() {
       if (!night) {
         if (pin) dropShadow(pg, s2, 26, 34, 22, .3); else { var pm0 = acrylicPanel(pg, P, false); dropShadow(pg, s2, 7, 10, 10, .28); }
         body(lg, mask, face, rt, d); hilite(lg, mask, h.mat === 'zinc' && h.zinc === 'black' ? .25 : .5);
+        var hd = mk(), hdg = cx2(hd); [[8, .9], [24, .6], [70, .3]].forEach(function (q) { glow(hdg, s2, lc, q[0], q[1], 4, 6); }); if (!pin) { hdg.globalCompositeOperation = 'destination-in'; hdg.drawImage(panelMask(P), 0, 0); } emis._under = hd;
       } else {
         if (pin) { [[8, 1], [20, 1], [44, 1], [100, .75], [200, .4]].forEach(function (q) { glow(wlg, s2, lc, q[0], q[1], 4, 6); }); }
         else {
@@ -966,7 +967,7 @@ ltsim() {
       }
     } else if (ty === 'neon') {
       var nc = NE[S.neon.color], tube = textMask(L, t, 300), core = textMask(L, t, 100), P2 = panelBox(bb, 38);
-      if (!night) { acrylicPanel(pg, P2, false); dropShadow(lg, tube, 6, 9, 8, .35); lg.drawImage(tint(tube, nc[2]), 0, 0); var hl = tint(core, '#ffffff'); lg.globalAlpha = .45; lg.drawImage(hl, -1.5, -2); lg.globalAlpha = 1; hilite(lg, tube, .5); }
+      if (!night) { acrylicPanel(pg, P2, false); dropShadow(lg, tube, 6, 9, 8, .3); glow(eg, tube, nc[1], 22, .35); glow(eg, tube, nc[1], 7, .6); eg.drawImage(tint(tube, mix(nc[1], nc[2], .25)), 0, 0); eg.globalAlpha = .85; eg.drawImage(tint(core, mix(nc[1], '#ffffff', .5)), 0, 0); eg.globalAlpha = 1; }
       else {
         glow(wlg, tube, nc[1], 240, .7); glow(wlg, tube, nc[1], 80, .8);
         acrylicPanel(pg, P2, true, nc[1]);
@@ -992,9 +993,11 @@ ltsim() {
     sg.drawImage(wl, 0, 0);
     if (night && ty !== 'neon') { var pre2 = mk(); cx2(pre2).drawImage(pre, 0, 0); multiplyInto(pre2, WLm, pre); sg.drawImage(pre2, 0, 0); } else sg.drawImage(pre, 0, 0);
     if (night) multiplyInto(layer, LLm, ty === 'neon' ? layer : sil(mask, d || 0));
+    if (emis._under) { sg.save(); sg.globalCompositeOperation = 'screen'; sg.drawImage(emis._under, 0, 0); sg.restore(); }
     sg.drawImage(layer, 0, 0);
+    if (!night && ty !== 'unlit') sg.drawImage(emis, 0, 0);
     if (night) { sg.save(); sg.globalCompositeOperation = 'lighter'; sg.drawImage(emis, 0, 0); sg.restore(); if (emis._fx) sg.drawImage(emis._fx, 0, 0); }
-    vignette(sg, night ? .55 : .28);
+    vignette(sg, night ? .42 : .22);
     X.clearRect(0, 0, W, H); X.drawImage(scene, 0, 0);
     update();
   }
@@ -1062,7 +1065,7 @@ ltsim() {
   var pend = 0; function go() { if (pend) return; pend = 1; requestAnimationFrame(function () { pend = 0; render(); }); }
   root.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || !root.contains(b)) return;
-    if (b.hasAttribute('data-lt')) { S.type = b.getAttribute('data-lt'); S.night = S.type !== 'unlit'; build(); go(); return; }
+    if (b.hasAttribute('data-lt')) { S.type = b.getAttribute('data-lt'); S.night = false; build(); go(); return; }
     if (b.hasAttribute('data-dn')) { S.night = b.getAttribute('data-dn') === 'n'; go(); return; }
     var k = b.getAttribute('data-o'); if (!k) return; var v = b.getAttribute('data-v'), p = k.split('.');
     if (/^\d+$/.test(v)) v = +v;
