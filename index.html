@@ -78,6 +78,7 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
 #types .ltph.is3d img{display:none}#types .ltph canvas.lt3d{display:block;width:100%;height:auto;aspect-ratio:16/10;cursor:grab}#types .ltph canvas.lt3d:active{cursor:grabbing}
 #types .ltph .ltdn,#types .ltph .ltnote{z-index:2}#types .lt3r{position:absolute;right:14px;bottom:10px;z-index:2;font:inherit;font-size:12px;color:#F5EFE4;background:rgba(18,15,13,.55);border:1px solid rgba(245,239,228,.35);border-radius:999px;padding:5px 11px;cursor:pointer}
 #types .ltoa{margin-top:8px;display:grid;gap:3px;max-width:340px}#types .ltoar{display:flex;gap:3px}#types .ltoa button{flex:1;max-width:26px;aspect-ratio:1;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}#types .ltoa button i{display:block;width:100%;height:100%;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}#types .ltoa button[aria-pressed=true]{outline:2px solid #F5EFE4;outline-offset:1px}#types .ltzn{font-size:12px;color:#a59c93;margin-top:6px}
+#types .ltsv{position:absolute;right:12px;bottom:12px;z-index:2;width:30%;padding:0;border:2px solid rgba(245,239,228,.9);border-radius:8px;overflow:hidden;background:#120F0D;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s}#types .ltsv:hover{transform:translateY(-2px)}#types .ltsv img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}#types .ltsv span{position:absolute;left:6px;bottom:5px;font-size:11px;color:#fff;background:rgba(18,15,13,.6);border-radius:999px;padding:2px 8px}#types .ltnote{max-width:62%}
 #types .lto{margin-top:12px}
 #types .ltol{font-size:13px;color:#a59c93;margin-bottom:6px}
 #types .ltoc{display:flex;flex-wrap:wrap;gap:6px}
@@ -95,7 +96,7 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
 #types .ltcta:hover{background:#fff}
 #types .ltmore{color:#fff;font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
 #types .lt button:focus-visible,#types .lt a:focus-visible{outline:2px solid #F5EFE4;outline-offset:2px}
-@media (max-width:860px){#types .lt{grid-template-columns:1fr;grid-template-areas:'ph' 'side' 'info';grid-template-rows:auto}#types .ltinfo{padding:0 16px 22px}#types .ltside{padding-bottom:16px!important}#types .lt{display:block}#types .ltmain{display:block}#types .ltph{position:sticky;top:123px;z-index:2}#types .ltside{padding:18px 16px 20px}#types .ltside h3{font-size:21px}#types .ltdn button{font-size:13px;padding:6px 11px;min-height:34px}#types .ltnote{font-size:11px;left:10px;bottom:8px}}
+@media (max-width:860px){#types .ltsv{width:36%;right:8px;bottom:8px}#types .lt{grid-template-columns:1fr;grid-template-areas:'ph' 'side' 'info';grid-template-rows:auto}#types .ltinfo{padding:0 16px 22px}#types .ltside{padding-bottom:16px!important}#types .lt{display:block}#types .ltmain{display:block}#types .ltph{position:sticky;top:123px;z-index:2}#types .ltside{padding:18px 16px 20px}#types .ltside h3{font-size:21px}#types .ltdn button{font-size:13px;padding:6px 11px;min-height:34px}#types .ltnote{font-size:11px;left:10px;bottom:8px}}
 @media (min-width:601px){#types .tyb p{font-size:16px}}
 @media (max-width:600px){#types .tyb p{font-size:14px !important}}
 </style>
@@ -245,10 +246,10 @@ section[id]{scroll-margin-top:72px}
     </div>
 
     <div class="lt" id="ltsim"><div class="ltmain">
-      <div class="ltph"><img src="assets/sim/f_zinc_white_white_d.jpg" alt="ภาพจำลองป้ายตัวอักษร" width="1280" height="800"><div class="ltdn" role="group" aria-label="เวลา"><button type="button" data-dn="d" aria-pressed="true">กลางวัน</button><button type="button" data-dn="n" aria-pressed="false">กลางคืน</button></div><span class="ltnote">ภาพ 3D จำลอง ลากเพื่อหมุนดู สีจริงต่างไปตามแสงหน้างาน</span></div>
+      <div class="ltph"><img src="assets/sim/f_zinc_white_white_d.jpg" alt="ภาพจำลองป้ายตัวอักษร" width="1280" height="800"><div class="ltdn" role="group" aria-label="เวลา"><button type="button" data-dn="d" aria-pressed="true">กลางวัน</button><button type="button" data-dn="n" aria-pressed="false">กลางคืน</button></div><span class="ltnote">ภาพเรนเดอร์ 3D เพื่อเทียบแบบ สีจริงต่างไปตามแสงหน้างาน</span><button type="button" class="ltsv" data-sv="1" aria-label="สลับภาพมุมตรงและมุมข้าง"><img src="assets/sim/s_f_zinc_white_white_d.jpg" alt="" width="640" height="400"><span>มุมข้าง</span></button></div>
       <div class="ltside">
         <h3>ลองเลือกป้ายของคุณ</h3>
-        <p class="ltsub">เลือกแบบไฟ วัสดุ และสี TOA ลากหมุนดูได้รอบตัว</p>
+        <p class="ltsub">เลือกแบบไฟ วัสดุ และสี ดูภาพเรนเดอร์ได้ทันที กดภาพเล็กเพื่อดูมุมข้าง</p>
         <div class="ltbs" role="group" aria-label="แบบไฟ"><button type="button" class="ltb" data-lt="front" aria-pressed="true">ไฟออกหน้า</button><button type="button" class="ltb" data-lt="halo" aria-pressed="false">ไฟออกหลัง</button><button type="button" class="ltb" data-lt="neon" aria-pressed="false">นีออนเฟล็กซ์</button><button type="button" class="ltb" data-lt="unlit" aria-pressed="false">ไม่มีไฟ</button></div>
         <div class="ltopts"></div>
       </div></div>
@@ -794,8 +795,7 @@ ltsim() {
   var img = root.querySelector('.ltph img'), pre = {};
   var SS = { silver: ['เงิน', '#C9CDD2'], gold: ['ทอง', '#D9B46A'], black: ['ดำ', '#2C2C30'], rose: ['โรสโกลด์', '#E0A897'] };
   var ZN = { black: ['ดำ', '#1F1F21'], white: ['ขาว', '#EDECE8'], red: ['แดง', '#9C1B24'], navy: ['กรมท่า', '#1F2D52'], grey: ['เทา', '#6A6D72'] };
-  var TOA = [["แดง-ชมพู", "R2113|Optimist|F9D8DA;R2102|Pink Blush|F9CCCC;R2041|Sitting Pretty|FCBAB1;R2047|Vivid Peony|FBA79F;R2004|Joyful Moment|F9BCA0;R2003|Atomic Orange|F6967B;R2039|Lively Lady|EE7A74;R2002|Electric Orange|E66A58;R2037|Scarlet Flame|E14A4A;R2043|Ladybug|CB3F40;R2097|Red Tango|A6353B;R2157|Fully Red|A2354C"], ["ส้ม", "O1156|Bleach Peach|FCCDC1;O1119|Himalayan Pink|FEBBA3;O1005|Creamy Carrot|FECC91;O1057|Orange Marmalade|FEB485;O1027|Orange Splash|FEAC6C;O1003|Childhood memo|FEB05D;O1026|Energetic Light|FD9849;O1055|We all scream|FC8034;O1002|Faded Flame|FE9B2B;O1001|Sparkle Pop|FE961A;O1007|Autumn Leaf|C47B2E;O1013|Honeycomb|A16D3C"], ["เหลือง", "Y0102|Melted Ivory|F7E1B4;Y0096|Buttercream|FADDA7;Y0095|Clean Eggshell|FDD494;Y0063|Oriental Yellow|FED46F;Y0094|Tangerine Hybrid|FEC76E;Y0062|Taste of Tropics|FECB58;Y0093|Mexican Mango|FEB942;Y0091|Garlic cheddar|FDAA1A;Y0061|NY cab|FEC10B;Y0031|Sunflower|FDD200;Y0007|Wild Fire|BEA525;Y0014|Spicy Cilantro|A19134"], ["เขียวมะนาว", "G5378|Pale Yolks|EEECC2;G5371|Egg in Beer|EFECB2;G5377|Ducklings Sunshine|EDEA9E;G5370|Shine to Yellow|EBE786;G5340|Hawaiian Pine|E2E772;G5303|Flashy Chartreuse|CEDE59;G5368|Morning Bumblebees|E1D93E;G5302|Screaming Green|C1D133;G5339|Sour Green|D1D429;G5345|Shining Greenish|C1C522;G5373|Yellowish Green|B3A82D;G5313|Fresh Wilderness|8A8F34"], ["เขียว", "G5078|Bubble Bath|D0EDE1;G5054|Kid Stuff|BAE7DE;G5089|Gummy|A6E3CB;G5112|Bella Green|93DCB7;G5215|Youthman|98D26F;G5208|Under the Spell|85CA59;G5076|Synthetic Green|4AC7B0;G5046|Energetic Aqua|3FC5B7;G5111|Northen Light|2FBC88;G5045|Surf and Sea|1EA89C;G5110|Salamander|00A670;G5007|Viridian Boat|007272"], ["ฟ้าอมเขียว", "B4144|Endless Horizon|C5DEEA;B4216|Ocean Air|C3E0EA;B4143|Blue Sky Above|9DCFE7;B4178|Baby Blue|89C9E2;B4184|Clear Sky|7EC6DB;B4136|Blue Cave|52AED2;B4196|Vivid Blue|43B3CF;B4135|Sea Sapphires|0CA3D2;B4176|Blue Glacier|009AC1;B4134|Electric Blue|008DBD;B4182|Ocean Spirit|0086AD;B4283|Sea Green|009197"], ["ฟ้า-น้ำเงิน", "B4096|Instant Zen|CBDEE9;B4119|Fresh Dive|B5DBEC;B4047|Pale Sky|AAC8E6;B4113|Bright Sky|8DC7E6;B4118|Blue In Fairy Tale|84C3E4;B4112|Azure|5EAFDC;B4117|Pool Party|45ABDB;B4111|Cyan Blue|3497CE;B4085|Lightning Blue|3082BE;B4116|Blue Summer|0091C6;B4109|True Blue|0768A3;B4122|Vintage Blue|066B99"], ["ชมพู-ม่วง", "V3030|Love Story|F1D1DE;V3017|Innocent Love|F3BECC;V3023|Vintage Beetle|ECBAD1;V3004|Sugar Eyes|F2A7BA;V3016|Pink Panther|E49AAF;V3003|Fruit Dove|E6899D;V3008|Juicy Pink|D9688D;V3002|Rose' Bouncy Ball|D66589;V3001|Romantic Bacon|BF5370;V3019|Pink Thunder|B95285;V3103|Sea Holly|47519B;V3121|Blueberry Blue|37578D"], ["ครีม-น้ำตาล", "N6090|Daisy Shine|F1E9D5;N6036|Vanilla Corianders|ECE0CB;N6089|Opaque Horn|E8D7BE;N6029|Mama's Blanket|E4D3B4;N6142|Sweet Peach|DBB8A8;N6093|Caramel Pudding|CEB29A;N6088|Light Caramel|C5AA8B;N6141|Nude Walnut|AF8471;N6146|Penny Brown|996C5E;N6140|Auburn Brown|8C5442;N6032|Golden|7D6844;N6187|Sensation Rosewood|664641"], ["เบจ-เขียวหม่น", "N6360|Fragile Shell|EEEADC;N6342|Soft Sunlight|E1DDC9;N6348|Creamy Cotton Ball|E5DBB9;N6341|Ethereal Green|D8D5BB;N6364|Dreary Day|BFB6AB;N6347|Spray Green|C2B996;N6346|Dried Leaf Green|B2A87C;N6345|Mocco Olive|918A6C;N6344|Bronze Green|847A5F;N6338|High Park Breeze|79785F;N6337|Amazon Moss|5F5D44;N6272|Aegean Shadow|404F5B"], ["เทา", "K7036|White As Snow|EEEEE8;K7005|Shade of Mind|DBD9D5;K7065|Cloud Shadow|D2D9D9;K7004|The Thinker|C6C4C2;K7059|Winterland|BEC3C5;K7070|Cosmic Gray|9EA3A7;K7051|Cool Gray|9B9FA4;K7069|Stardust|83898D;K7068|Dark Aesthetic|676D6F;K7061|Urban Gray|55585F;K7049|Up All Night|4F5359;K7043|Midnight|3E4046"], ["ขาวนวล", "W9060|Sugar Dust|F4EEE4;W9023|Royal Icing|F3EFE3;W9054|White Chocolate|F2EDE3;W9052|Timeless White|F5EADC;W9030|Milky Biscuit|F6EBDB;W9010|Meringue|F2EFDD;W9056|Dawn Cloud|F5E7D8;W9028|Golden Meadow|F4EAD4;W9027|Elegant Cream|F5EACF;W9019|Melt Butter|F3E9CD;W9050|huggy|F0E1CC;W9049|Rich Vanilla|EBDCC2"]];
-  var ZQ = [['#EEEEE8','K7036','White As Snow','ขาว'],['#1E1F21','','','ดำ'],['#3E4046','K7043','Midnight','เทาเข้ม'],['#CB3F40','R2043','Ladybug','แดง'],['#0768A3','B4109','True Blue','น้ำเงิน']];
+  var ZQ = [['#EEEEE8','K7036','White As Snow','ขาว','white'],['#1E1F21','','','ดำ','black'],['#3E4046','K7043','Midnight','เทาเข้ม','midnight'],['#CB3F40','R2043','Ladybug','แดง','red'],['#0768A3','B4109','True Blue','น้ำเงิน','blue']];
   function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
   function near(hex,o){var a=hx(hex),b=null,bd=1e9;Object.keys(o).forEach(function(k){var c=hx(o[k][1]),d=(a[0]-c[0])*(a[0]-c[0])+(a[1]-c[1])*(a[1]-c[1])+(a[2]-c[2])*(a[2]-c[2]);if(d<bd){bd=d;b=k;}});return b;}
   var AC = { white: ['ขาว', '#F2F1EE'], black: ['ดำ', '#161618'], red: ['แดง', '#C91F2B'], blue: ['น้ำเงิน', '#1F4FB8'] };
@@ -804,24 +804,26 @@ ltsim() {
   var NE = { white: ['white', '#F1F1EC'], warm: ['warm white', '#EEE7D8'], yellow: ['yellow', '#F1E521'], gold: ['gold', '#F3A929'], orange: ['orange', '#F06325'], rosered: ['rose red', '#C51C7C'], pinkred: ['pink red', '#EE6DB1'], red: ['red', '#D61F2D'], iceblue: ['ice blue', '#5FC9C7'], blue: ['blue', '#1F60D6'], purple: ['purple', '#9A41C6'], green: ['green', '#52D44C'] };
   var PW = [5, 10, 15, 20], AW = [3, 5, 10, 15];
   var S = { type: 'front', night: false,
-    zinc: { hex: '#EEEEE8', code: 'K7036', name: 'White As Snow', th: 'ขาว' }, toa: false,
+    zinc: { hex: '#EEEEE8', code: 'K7036', name: 'White As Snow', th: 'ขาว', k: 'white' }, side: false,
     front: { edge: 'zinc', light: 'white' },
     halo: { mat: 'ss', ss: 'gold', fin: 'hl', mount: 'pin', light: 'warm' },
     neon: { color: 'red' },
     unlit: { mat: 'ss', ss: 'silver', fin: 'mirror', pw: 10, ac: 'white', aw: 5 } };
   function key(st) {
     var t = st.type, dn = st.night ? 'n' : 'd';
-    if (t === 'front') { var o = st.front; return o.edge === 'zinc' ? 'f_zinc_' + o.light + '_' + (near(st.zinc.hex, { white: [0, '#EDECE8'], black: [0, '#1F1F21'] })) + '_' + dn : 'f_acr_' + o.light + '_' + dn; }
-    if (t === 'halo') { var h = st.halo, m = h.mat === 'ss' ? 'ss' + h.ss + h.fin : 'zinc' + near(st.zinc.hex, ZN); return 'h_' + m + '_' + h.mount + (st.night ? '_' + h.light + '_n' : '_d'); }
+    if (t === 'front') { var o = st.front; return o.edge === 'zinc' ? 'f_zinc_' + o.light + '_' + st.zinc.k + '_' + dn : 'f_acr_' + o.light + '_' + dn; }
+    if (t === 'halo') { var h = st.halo, m = h.mat === 'ss' ? 'ss' + h.ss + h.fin : 'zinc' + st.zinc.k; return 'h_' + m + '_' + h.mount + (st.night ? '_' + h.light + '_n' : '_d'); }
     if (t === 'neon') return 'n_' + st.neon.color + '_' + dn;
-    var u = st.unlit; return 'u_' + (u.mat === 'ss' ? 'ss' + u.ss + u.fin : u.mat === 'zinc' ? 'zinc' + near(st.zinc.hex, ZN) : u.mat === 'ac' ? 'ac' + u.ac + u.aw : 'pwwhite' + u.pw) + '_' + dn;
+    var u = st.unlit; return 'u_' + (u.mat === 'ss' ? 'ss' + u.ss + u.fin : u.mat === 'zinc' ? 'zinc' + st.zinc.k : u.mat === 'ac' ? 'ac' + u.ac + u.aw : 'pwwhite' + u.pw) + '_' + dn;
   }
   function src(k) { return 'assets/sim/' + k + '.jpg'; }
+  var sv = root.querySelector('.ltph .ltsv img');
   function show() {
-    var k = key(S), s = src(k);
+    var k = key(S), s = src(S.side ? 's_' + k : k), s2 = src(S.side ? k : 's_' + k);
+    if (sv && sv.getAttribute('src') !== s2) sv.src = s2;
     if (img.getAttribute('src') === s) return;
     var n = new Image(); n.onload = function () { img.src = s; img.style.opacity = 1; }; img.style.opacity = .55; n.src = s;
-    var o = JSON.parse(JSON.stringify(S)); o.night = !o.night; var k2 = src(key(o)); if (!pre[k2]) { pre[k2] = new Image(); pre[k2].src = k2; }
+    var o = JSON.parse(JSON.stringify(S)); o.night = !o.night; var k2 = src((S.side ? 's_' : '') + key(o)); if (!pre[k2]) { pre[k2] = new Image(); pre[k2].src = k2; }
   }
   var opts = root.querySelector('.ltopts'), desc = root.querySelector('.ltdesc'), sum = root.querySelector('.ltsum'), cta = root.querySelector('.ltcta'), dn = root.querySelectorAll('[data-dn]'), more = root.querySelector('.ltmore'), lastDesc = '';
   function chips(label, k, list, cur, sw) {
@@ -833,8 +835,7 @@ ltsim() {
   function zchips(label) {
     var cur = S.zinc.hex.toUpperCase(), h = '<div class="lto"><div class="ltol">' + label + '</div><div class="ltoc sw">';
     ZQ.forEach(function (z) { h += zbtn(z, z[0].toUpperCase() === cur); });
-    h += '<button type="button" data-toa="1" aria-expanded="' + S.toa + '"><span>' + (S.toa ? 'ปิดชุดสี' : 'สี TOA ทั้งหมด 144 เฉด') + '</span></button></div>';
-    if (S.toa) { h += '<div class="ltoa">'; TOA.forEach(function (row) { h += '<div class="ltoar" title="' + row[0] + '">'; row[1].split(';').forEach(function (c) { var p = c.split('|'), z = ['#' + p[2], p[0], p[1], '']; h += zbtn(z, z[0].toUpperCase() === cur, 1); }); h += '</div>'; }); h += '</div>'; }
+    h += '</div>';
     h += '<div class="ltzn">' + zl() + '</div></div>'; return h;
   }
   function zl() { var z = S.zinc; return z.code ? 'TOA ' + z.code + ' ' + z.name + (z.th ? ' (' + z.th + ')' : '') : (z.th || z.hex); }
@@ -865,7 +866,7 @@ ltsim() {
   }
   function summary() {
     var t = S.type, s;
-    if (t === 'front') s = 'ตัวอักษรไฟออกหน้า ขอบ' + (S.front.edge === 'zinc' ? 'ซิงค์ทำสี ' + zl() : 'อะคริลิก') + ' ไฟสี' + LT[S.front.light][0];
+    if (t === 'front') s = 'ตัวอักษรไฟออกหน้า ขอบ' + (S.front.edge === 'zinc' ? 'ซิงค์ทำสี' + zl() : 'อะคริลิก') + ' ไฟสี' + LT[S.front.light][0];
     else if (t === 'halo') { var a = S.halo; s = 'ตัวอักษรไฟออกหลัง ' + (a.mat === 'ss' ? 'สแตนเลส' + SS[a.ss][0] + (a.fin === 'mirror' ? 'เงา' : ' HL') : 'ซิงค์ทำสี ' + zl()) + (a.mount === 'pin' ? ' ขาหมุดลอย' : ' รองหลังอะคริลิก') + ' ไฟ' + HL[a.light][0]; }
     else if (t === 'neon') s = 'ป้ายไฟนีออนเฟล็กซ์ สี ' + NE[S.neon.color][0] + ' บนอะคริลิกใส';
     else { var u = S.unlit; s = 'ตัวอักษรไม่มีไฟ ' + (u.mat === 'ss' ? 'สแตนเลส' + SS[u.ss][0] + (u.fin === 'mirror' ? 'เงา' : ' HL') : u.mat === 'zinc' ? 'ซิงค์ทำสี ' + zl() : u.mat === 'ac' ? 'อะคริลิก' + AC[u.ac][0] + ' หนา ' + u.aw + ' มม.' : 'พลาสวูด หนา ' + u.pw + ' มม.'); }
@@ -886,14 +887,14 @@ ltsim() {
     cta.setAttribute('href', 'https://line.me/R/oaMessage/%40newtr.sign/?text=' + encodeURIComponent('สวัสดีครับ สนใจ' + s + ' อยากสอบถามราคาครับ'));
     img.setAttribute('alt', 'ภาพจำลอง ' + s + (S.night ? ' ตอนกลางคืน' : ' ตอนกลางวัน'));
     dn.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-dn') === (S.night ? 'n' : 'd'))); });
-    if (v3) v3.set(spec()); else show();
+    show();
     if (s !== lastDesc) { lastDesc = s; clearTimeout(update.tk); update.tk = setTimeout(function () { if (window.ntrTrack) window.ntrTrack('mat', 'ตัวจำลอง: ' + s); }, 1500); }
   }
   root.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || !root.contains(b)) return;
     if (b.hasAttribute('data-lt')) { S.type = b.getAttribute('data-lt'); build(); update(); return; }
-    if (b.hasAttribute('data-z')) { var z = b.getAttribute('data-z').split('|'); S.zinc = { hex: z[0], code: z[1], name: z[2], th: z[3] }; build(); update(); return; }
-    if (b.hasAttribute('data-toa')) { S.toa = !S.toa; build(); return; }
+    if (b.hasAttribute('data-z')) { var z = b.getAttribute('data-z').split('|'); S.zinc = { hex: z[0], code: z[1], name: z[2], th: z[3], k: z[4] }; build(); update(); return; }
+    if (b.hasAttribute('data-sv')) { S.side = !S.side; root.querySelector('.ltsv span').textContent = S.side ? 'มุมตรง' : 'มุมข้าง'; show(); return; }
     if (b.hasAttribute('data-dn')) { S.night = b.getAttribute('data-dn') === 'n'; update(); return; }
     var k = b.getAttribute('data-o'); if (!k) return; var v = b.getAttribute('data-v'), p = k.split('.');
     if (/^\d+$/.test(v)) v = +v;
@@ -907,17 +908,6 @@ ltsim() {
       neon: { color: NE[S.neon.color][1] },
       unlit: { mat: S.unlit.mat, ss: S.unlit.ss, fin: S.unlit.fin, color: S.unlit.mat === 'ac' ? AC[S.unlit.ac][1] : z, thick: S.unlit.mat === 'ac' ? S.unlit.aw : S.unlit.pw } };
   }
-  var v3 = null, ph = root.querySelector('.ltph');
-  function go3d() {
-    if (go3d.d) return; go3d.d = 1;
-    var c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return;
-    import('/assets/3d/lt3d.js?v=2').then(function (m) {
-      v3 = m.mount(ph); ph.classList.add('is3d'); v3.set(spec());
-      var rs = document.createElement('button'); rs.type = 'button'; rs.className = 'lt3r'; rs.textContent = 'มุมตรง'; rs.onclick = function () { v3.reset(); }; ph.appendChild(rs);
-      setTimeout(function () { v3.hint(); }, 700);
-    }).catch(function () {});
-  }
-  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go3d(); } }, { rootMargin: '400px' }); io.observe(ph); } else go3d();
   build(); update();
   window.__ltsim = { S: S, key: key, spec: spec };
 
