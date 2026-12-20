@@ -60,7 +60,7 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
 #types .tyen{font-size:14px !important;color:#6B635B !important}
 #types .lt{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:#1A1614;border-radius:10px;overflow:hidden;overflow:clip;margin:8px 0 28px;color:#eee}
 #types .ltph{position:relative;background:#120F0D;align-self:start}#types .ltmain{display:contents}
-#types .ltph canvas{display:block;width:100%;height:auto;aspect-ratio:16/10}
+#types .ltph img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:opacity .2s}
 #types .ltdn{position:absolute;right:12px;top:12px;display:flex;background:rgba(0,0,0,.55);border-radius:999px;padding:3px}
 #types .ltdn button{border:0;background:none;color:#ddd;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}
 #types .ltdn button[aria-pressed=true]{background:#F5EFE4;color:#80011F}
@@ -242,11 +242,10 @@ section[id]{scroll-margin-top:72px}
     </div>
 
     <div class="lt" id="ltsim"><div class="ltmain">
-      <div class="ltph"><canvas role="img" aria-label="ภาพจำลองป้ายตัวอักษร"></canvas><div class="ltdn" role="group" aria-label="เวลา"><button type="button" data-dn="d" aria-pressed="true">กลางวัน</button><button type="button" data-dn="n" aria-pressed="false">กลางคืน</button></div><span class="ltnote">ภาพจำลองเพื่อเทียบแบบ สีและผิวจริงต่างไปตามแสงหน้างาน</span></div>
+      <div class="ltph"><img src="assets/sim/f_zinc_white_white_d.jpg" alt="ภาพจำลองป้ายตัวอักษร" width="1280" height="800"><div class="ltdn" role="group" aria-label="เวลา"><button type="button" data-dn="d" aria-pressed="true">กลางวัน</button><button type="button" data-dn="n" aria-pressed="false">กลางคืน</button></div><span class="ltnote">ภาพเรนเดอร์ 3D เพื่อเทียบแบบ สีและผิวจริงต่างไปตามแสงหน้างาน</span></div>
       <div class="ltside">
-        <h3>ลองแต่งป้ายของคุณ</h3>
-        <p class="ltsub">พิมพ์ชื่อร้าน เลือกแบบไฟ วัสดุ และสี ดูผลได้ทันที</p>
-        <input class="ltin" type="text" maxlength="22" value="NEW TR SIGN" aria-label="ข้อความบนป้าย" placeholder="พิมพ์ชื่อร้าน">
+        <h3>ลองเลือกป้ายของคุณ</h3>
+        <p class="ltsub">เลือกแบบไฟ วัสดุ สี และผิว ดูภาพเรนเดอร์ได้ทันที</p>
         <div class="ltbs" role="group" aria-label="แบบไฟ"><button type="button" class="ltb" data-lt="front" aria-pressed="true">ไฟออกหน้า</button><button type="button" class="ltb" data-lt="halo" aria-pressed="false">ไฟออกหลัง</button><button type="button" class="ltb" data-lt="neon" aria-pressed="false">นีออนเฟล็กซ์</button><button type="button" class="ltb" data-lt="unlit" aria-pressed="false">ไม่มีไฟ</button></div>
         <div class="ltopts"></div>
       </div></div>
@@ -789,294 +788,100 @@ story() {
 }
 ltsim() {
   var root = document.getElementById('ltsim'); if (!root || root.getAttribute('data-on')) return; root.setAttribute('data-on', '1');
-  var cv = root.querySelector('canvas'), W = 1280, H = 800; cv.width = W; cv.height = H;
-  var X = cv.getContext('2d');
-  var OFF = 6000, DX = 0.55, DY = 0.83, PXCM = 6.4, K = 0.45;
-  var FONT = 'Prompt, "IBM Plex Sans Thai", sans-serif';
-  function mk(w, h) { var c = document.createElement('canvas'); c.width = w || W; c.height = h || H; return c; }
-  function cx2(c) { return c.getContext('2d'); }
-  function glow(ctx, src, color, blur, alpha, ox, oy, op) {
-    ctx.save(); ctx.globalCompositeOperation = op || 'lighter'; ctx.globalAlpha = alpha == null ? 1 : alpha;
-    ctx.shadowColor = color; ctx.shadowBlur = blur; ctx.shadowOffsetX = OFF + (ox || 0); ctx.shadowOffsetY = oy || 0;
-    ctx.drawImage(src, -OFF, 0); ctx.restore();
-  }
-  function tint(src, color) { var c = mk(), g = cx2(c); g.drawImage(src, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, W, H); return c; }
-  function clipTo(tex, mask) { var c = mk(), g = cx2(c); g.drawImage(mask, 0, 0); g.globalCompositeOperation = 'source-in'; g.drawImage(tex, 0, 0); return c; }
-  function hex(h) { h = h.replace('#', ''); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
-  function mix(a, b, t) { var A = hex(a), B = hex(b); return 'rgb(' + A.map(function (v, i) { return Math.round(v + (B[i] - v) * t); }).join(',') + ')'; }
-  function rgba(h, a) { var c = hex(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
-  var rnd = (function () { var s = 7; return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })();
-  var NZ = {};
-  function noise(w, h) { var k = w + 'x' + h; if (NZ[k]) return NZ[k]; var c = mk(w, h), g = cx2(c), d = g.createImageData(w, h), p = d.data; for (var i = 0; i < p.length; i += 4) { var v = rnd() * 255 | 0; p[i] = p[i + 1] = p[i + 2] = v; p[i + 3] = 255; } g.putImageData(d, 0, 0); return NZ[k] = c; }
-  var STK; function streaks() { if (STK) return STK; var c = mk(), g = cx2(c), d = g.createImageData(W, H), p = d.data, i = 0; for (var y = 0; y < H; y++) { var rb = (rnd() - .5) * 46, n = 0; for (var x = 0; x < W; x++) { n = n * .96 + (rnd() - .5) * 9; var v = 128 + rb + n + (rnd() - .5) * 10; p[i] = p[i + 1] = p[i + 2] = v; p[i + 3] = 255; i += 4; } } g.putImageData(d, 0, 0); return STK = c; }
-  function overlayNoise(g, w, h, alpha, op) { g.save(); g.globalCompositeOperation = op || 'overlay'; g.globalAlpha = alpha; g.imageSmoothingEnabled = true; g.drawImage(noise(w, h), 0, 0, W, H); g.restore(); }
-
-  // ---------- options ----------
-  var SS = { silver: ['เงิน', '#B9BDC3', '#EEF1F4'], gold: ['ทอง', '#B88F48', '#F3CF85'], black: ['ดำ', '#2C2C30', '#5A5A60'], rose: ['โรสโกลด์', '#C28C7A', '#F4BFAA'] };
+  var img = root.querySelector('.ltph img'), pre = {};
+  var SS = { silver: ['เงิน', '#C9CDD2'], gold: ['ทอง', '#D9B46A'], black: ['ดำ', '#2C2C30'], rose: ['โรสโกลด์', '#E0A897'] };
   var ZN = { black: ['ดำ', '#1F1F21'], white: ['ขาว', '#EDECE8'], red: ['แดง', '#9C1B24'], navy: ['กรมท่า', '#1F2D52'], grey: ['เทา', '#6A6D72'] };
   var AC = { white: ['ขาว', '#F2F1EE'], black: ['ดำ', '#161618'], red: ['แดง', '#C91F2B'], blue: ['น้ำเงิน', '#1F4FB8'] };
-  var LT = { white: ['ขาว', '#FFFFFF', '#E6F0FF', '#F4F4F2'], warm: ['วอร์มไวท์', '#FFF0D2', '#FFC27A', '#F4F2EC'], red: ['แดง', '#FF4040', '#FF1E1E', '#CF2330'], blue: ['น้ำเงิน', '#7DB4FF', '#2F6DFF', '#2556C4'] };
-  var HL = { white: ['ขาว', '#F2F6FF'], warm: ['วอร์มไวท์', '#FFC57E'], red: ['แดง', '#FF3030'], blue: ['น้ำเงิน', '#3D7BFF'] };
-  var NE = { white: ['white', '#F4F8FF', '#F1F1EC'], warm: ['warm white', '#FFD9A0', '#EEE7D8'], yellow: ['yellow', '#FFE61A', '#F1E521'], gold: ['gold', '#FFB21E', '#F3A929'], orange: ['orange', '#FF6A12', '#F06325'], rosered: ['rose red', '#FF2E93', '#C51C7C'], pinkred: ['pink red', '#FF6CC0', '#EE6DB1'], red: ['red', '#FF1F2E', '#D61F2D'], iceblue: ['ice blue', '#49F0EA', '#5FC9C7'], blue: ['blue', '#2B6BFF', '#1F60D6'], purple: ['purple', '#B455FF', '#9A41C6'], green: ['green', '#43FF55', '#52D44C'] };
+  var LT = { white: ['ขาว', '#FFFFFF'], warm: ['วอร์มไวท์', '#FFE2B0'], red: ['แดง', '#E0262E'], blue: ['น้ำเงิน', '#2F6DFF'] };
+  var HL = { warm: ['วอร์มไวท์', '#FFC57E'], white: ['ขาว', '#F2F6FF'] };
+  var NE = { white: ['white', '#F1F1EC'], warm: ['warm white', '#EEE7D8'], yellow: ['yellow', '#F1E521'], gold: ['gold', '#F3A929'], orange: ['orange', '#F06325'], rosered: ['rose red', '#C51C7C'], pinkred: ['pink red', '#EE6DB1'], red: ['red', '#D61F2D'], iceblue: ['ice blue', '#5FC9C7'], blue: ['blue', '#1F60D6'], purple: ['purple', '#9A41C6'], green: ['green', '#52D44C'] };
   var PW = [5, 10, 15, 20], AW = [3, 5, 10, 15];
-  var WL = { white: ['ผนังขาว', '#E7E3DC'], concrete: ['ปูนเปลือย', '#A8A49D'], dark: ['ผนังสีเข้ม', '#34302C'] };
-
-  var S = { type: 'front', text: 'NEW TR SIGN', night: false, wall: 'concrete',
+  var S = { type: 'front', night: false,
     front: { edge: 'zinc', light: 'white', ret: 'white' },
     halo: { mat: 'ss', zinc: 'black', ss: 'gold', fin: 'hl', mount: 'pin', light: 'warm' },
     neon: { color: 'red' },
     unlit: { mat: 'ss', zinc: 'black', ss: 'silver', fin: 'mirror', pw: 10, ac: 'white', aw: 5 } };
-
-  // ---------- materials ----------
-  var TX = {};
-  function tex(key, fn) { return TX[key] || (TX[key] = fn()); }
-  function painted(col) { return tex('p' + col, function () { var c = mk(), g = cx2(c); g.fillStyle = col; g.fillRect(0, 0, W, H); var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(0,0,0,.14)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); overlayNoise(g, 800, 500, .05); return c; }); }
-  function gloss(col, bb) { return tex('g' + col + bb.k, function () { var c = mk(), g = cx2(c); g.fillStyle = col; g.fillRect(0, 0, W, H); var gr = g.createLinearGradient(0, bb.y, 0, bb.y + bb.h); gr.addColorStop(0, 'rgba(255,255,255,.30)'); gr.addColorStop(.42, 'rgba(255,255,255,.06)'); gr.addColorStop(.43, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.12)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); return c; }); }
-  function plas(bb) { return tex('pw' + bb.k, function () { var c = mk(), g = cx2(c); g.fillStyle = '#F0EFEA'; g.fillRect(0, 0, W, H); overlayNoise(g, 1600, 1000, .07); var gr = g.createLinearGradient(0, bb.y, 0, bb.y + bb.h); gr.addColorStop(0, 'rgba(255,255,255,.1)'); gr.addColorStop(1, 'rgba(0,0,0,.08)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); return c; }); }
-  function brushed(m, bb) { return tex('b' + m + bb.k, function () {
-    var c = mk(), g = cx2(c), b = SS[m]; g.fillStyle = b[1]; g.fillRect(0, 0, W, H);
-    var gr = g.createLinearGradient(bb.x, 0, bb.x + bb.w, 0), st = [[0, -.16], [.18, .2], [.36, -.06], [.55, .16], [.75, -.1], [.9, .14], [1, -.08]];
-    st.forEach(function (s) { gr.addColorStop(s[0], s[1] > 0 ? 'rgba(255,255,255,' + s[1] + ')' : 'rgba(0,0,0,' + (-s[1]) + ')'); });
-    g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = m === 'black' ? .6 : .45; g.drawImage(streaks(), 0, 0); g.restore();
-    var v = g.createLinearGradient(0, bb.y, 0, bb.y + bb.h); v.addColorStop(0, 'rgba(255,255,255,.12)'); v.addColorStop(1, 'rgba(0,0,0,.12)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
-    return c; }); }
-  function mirror(m, bb) { return tex('m' + m + bb.k, function () {
-    var c = mk(), g = cx2(c), y0 = bb.y - 10, h = bb.h + 20;
-    var gr = g.createLinearGradient(0, y0, 0, y0 + h);
-    [[0, '#FBFCFD'], [.3, '#D9E0E6'], [.44, '#8B939B'], [.5, '#262A2F'], [.62, '#3B4046'], [.8, '#8E959C'], [1, '#D2D7DC']].forEach(function (s) { gr.addColorStop(s[0], s[1]); });
-    g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    g.save(); g.translate(bb.x + bb.w * .5, bb.y + bb.h * .5); g.rotate(-.5);
-    [[-.32, 46, .55], [-.24, 14, .4], [.18, 70, .35], [.34, 20, .45]].forEach(function (s) { var x = s[0] * bb.w, l = g.createLinearGradient(x - s[1], 0, x + s[1], 0); l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(.5, 'rgba(255,255,255,' + s[2] + ')'); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect(x - s[1], -1200, s[1] * 2, 2400); });
-    g.restore();
-    g.globalCompositeOperation = 'multiply'; g.fillStyle = m === 'silver' ? '#EEF0F3' : m === 'gold' ? '#F0C46E' : m === 'rose' ? '#F0B19C' : '#55555B'; g.fillRect(0, 0, W, H);
-    return c; }); }
-  function darker(t, a) { var c = mk(), g = cx2(c); g.drawImage(t, 0, 0); g.fillStyle = 'rgba(0,0,0,' + a + ')'; g.fillRect(0, 0, W, H); return c; }
-
-  // ---------- geometry ----------
-  function layout(text) {
-    var g = cx2(mk(10, 10)); g.font = '800 100px ' + FONT; var m = g.measureText(text || ' ');
-    var asc = m.actualBoundingBoxAscent || 74, des = m.actualBoundingBoxDescent || 2, w = m.width || 100;
-    var s = Math.min(896 / w, 240 / (asc + des)) * 100; s = Math.min(s, 240);
-    var cx = W / 2 - 10, base = 392 + (asc - des) / 2 * s / 100;
-    var bw = w * s / 100, bh = (asc + des) * s / 100;
-    var bb = { x: cx - bw / 2, y: base - asc * s / 100, w: bw, h: bh }; bb.k = [bb.x, bb.y, bb.w, bb.h].map(Math.round).join(',');
-    return { s: s, cx: cx, base: base, bb: bb };
+  function key(st) {
+    var t = st.type, dn = st.night ? 'n' : 'd';
+    if (t === 'front') { var o = st.front; return o.edge === 'zinc' ? 'f_zinc_' + o.light + '_' + o.ret + '_' + dn : 'f_acr_' + o.light + '_' + dn; }
+    if (t === 'halo') { var h = st.halo, m = h.mat === 'ss' ? 'ss' + h.ss + h.fin : 'zinc' + h.zinc; return 'h_' + m + '_' + h.mount + (st.night ? '_' + h.light + '_n' : '_d'); }
+    if (t === 'neon') return 'n_' + st.neon.color + '_' + dn;
+    var u = st.unlit; return 'u_' + (u.mat === 'ss' ? 'ss' + u.ss + u.fin : u.mat === 'zinc' ? 'zinc' + u.zinc : u.mat === 'ac' ? 'ac' + u.ac + u.aw : 'pwwhite' + u.pw) + '_' + dn;
   }
-  function textMask(L, text, weight) { var c = mk(), g = cx2(c); g.font = weight + ' ' + L.s + 'px ' + FONT; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(text, L.cx, L.base); return c; }
-  function sil(mask, d) { var c = mk(), g = cx2(c); for (var i = 0; i <= d; i++) g.drawImage(mask, i * DX, i * DY); return c; }
-  function erode(mask, r) { var c = mk(), g = cx2(c); g.drawImage(mask, 0, 0); g.globalCompositeOperation = 'destination-in'; [[r, 0], [-r, 0], [0, r], [0, -r], [r * .7, r * .7], [-r * .7, -r * .7], [r * .7, -r * .7], [-r * .7, r * .7]].forEach(function (q) { g.drawImage(mask, q[0], q[1]); }); return c; }
-  function rim(mask, ox, oy) { var c = mk(), g = cx2(c); g.drawImage(mask, 0, 0); g.globalCompositeOperation = 'destination-out'; g.drawImage(mask, ox, oy); return c; }
-  function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-  function panelBox(bb, pad) { return { x: bb.x - pad, y: bb.y - pad * .8, w: bb.w + pad * 2, h: bb.h + pad * 1.6 }; }
-  function panelMask(p) { var c = mk(), g = cx2(c); g.fillStyle = '#fff'; rrect(g, p.x, p.y, p.w, p.h, 12); g.fill(); return c; }
-
-  // ---------- wall ----------
-  function wall(kind) { return tex('w' + kind, function () {
-    var c = mk(), g = cx2(c), col = WL[kind][1]; g.fillStyle = col; g.fillRect(0, 0, W, H);
-    if (kind === 'concrete') { overlayNoise(g, 10, 7, .12); overlayNoise(g, 40, 26, .1); overlayNoise(g, 300, 190, .1); overlayNoise(g, 1280, 800, .16);
-      g.strokeStyle = 'rgba(0,0,0,.07)'; g.lineWidth = 2; [0, 1, 2].forEach(function (i) { var y = 130 + i * 270; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); });
-      g.fillStyle = 'rgba(0,0,0,.13)'; for (var r = 0; r < 3; r++) for (var q = 0; q < 6; q++) { g.beginPath(); g.arc(120 + q * 208, 265 + r * 270 - 135, 5, 0, 7); g.fill(); } }
-    else { overlayNoise(g, 30, 20, kind === 'dark' ? .12 : .1); overlayNoise(g, 800, 500, .1); overlayNoise(g, 1600, 1000, .08); }
-    return c; }); }
-  function vignette(g, a) { var r = g.createRadialGradient(W * .45, H * .42, 200, W * .5, H * .5, 1000); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,' + a + ')'); g.fillStyle = r; g.fillRect(0, 0, W, H); }
-  function sunlight(g) { var r = g.createLinearGradient(0, 0, W, H); r.addColorStop(0, 'rgba(255,250,240,.14)'); r.addColorStop(1, 'rgba(0,0,0,.10)'); g.fillStyle = r; g.fillRect(0, 0, W, H); }
-  function multiplyInto(target, light, clip) { var g = cx2(target); g.save(); g.globalCompositeOperation = 'multiply'; g.drawImage(light, 0, 0); g.restore(); if (clip) { g.save(); g.globalCompositeOperation = 'destination-in'; g.drawImage(clip, 0, 0); g.restore(); } }
-  function lightBase(col) { var c = mk(), g = cx2(c); g.fillStyle = col; g.fillRect(0, 0, W, H); return c; }
-
-  // ---------- letter body ----------
-  function body(g, mask, face, ret, d, retFar) {
-    var r1 = clipTo(ret, mask), r2 = clipTo(retFar || darker(ret, .35), mask);
-    for (var i = Math.round(d); i >= 1; i--) { g.globalAlpha = 1; g.drawImage(r2, i * DX, i * DY); g.globalAlpha = 1 - i / (d + 1); g.drawImage(r1, i * DX, i * DY); }
-    g.globalAlpha = 1; if (face) g.drawImage(clipTo(face, mask), 0, 0);
+  function src(k) { return 'assets/sim/' + k + '.jpg'; }
+  function show() {
+    var k = key(S), s = src(k);
+    if (img.getAttribute('src') === s) return;
+    var n = new Image(); n.onload = function () { img.src = s; img.style.opacity = 1; }; img.style.opacity = .55; n.src = s;
+    var o = JSON.parse(JSON.stringify(S)); o.night = !o.night; var k2 = src(key(o)); if (!pre[k2]) { pre[k2] = new Image(); pre[k2].src = k2; }
   }
-  function hilite(g, mask, a, col) { g.save(); g.globalAlpha = a; g.drawImage(tint(rim(mask, 2, 2.5), col || '#fff'), 0, 0); g.restore(); }
-  function dropShadow(g, s, ox, oy, blur, a) { glow(g, s, 'rgba(0,0,0,1)', blur, a, ox, oy, 'source-over'); }
-  function acrylicPanel(g, p, night, col) {
-    var pm = panelMask(p);
-    if (!night) dropShadow(g, pm, 12, 18, 22, .22);
-    g.save(); rrect(g, p.x, p.y, p.w, p.h, 12); g.clip();
-    var gr = g.createLinearGradient(p.x, p.y, p.x + p.w, p.y + p.h); gr.addColorStop(0, night ? 'rgba(255,255,255,.03)' : 'rgba(255,255,255,.16)'); gr.addColorStop(.5, 'rgba(255,255,255,.02)'); gr.addColorStop(1, night ? 'rgba(255,255,255,.02)' : 'rgba(255,255,255,.10)');
-    g.fillStyle = gr; g.fillRect(p.x, p.y, p.w, p.h); g.restore();
-    g.save(); g.lineWidth = 3; rrect(g, p.x + 1.5, p.y + 1.5, p.w - 3, p.h - 3, 11); g.strokeStyle = night ? rgba(col || '#ffffff', .5) : 'rgba(255,255,255,.75)'; g.stroke();
-    g.lineWidth = 2; rrect(g, p.x + 4, p.y + 4, p.w - 4, p.h - 4, 10); g.strokeStyle = night ? 'rgba(0,0,0,.2)' : 'rgba(40,40,40,.22)'; g.stroke(); g.restore();
-    [[p.x + 26, p.y + 26], [p.x + p.w - 26, p.y + 26], [p.x + 26, p.y + p.h - 26], [p.x + p.w - 26, p.y + p.h - 26]].forEach(function (q) {
-      var r = g.createRadialGradient(q[0] - 3, q[1] - 3, 1, q[0], q[1], 10); r.addColorStop(0, night ? '#777' : '#fff'); r.addColorStop(.6, night ? '#333' : '#A9ADB2'); r.addColorStop(1, night ? '#111' : '#5D6166');
-      g.fillStyle = r; g.beginPath(); g.arc(q[0], q[1], 10, 0, 7); g.fill(); });
-    return pm;
-  }
-  function spots(bb) {
-    var c = mk(), g = cx2(c), n = bb.w > 600 ? 3 : 2, list = [], hy = bb.y - 70;
-    for (var i = 0; i < n; i++) { var x = bb.x + bb.w * (i + .5) / n; list.push(x);
-      var rw = Math.max(160, bb.w / n * .62), ry = bb.h * .9 + 90, cy = bb.y + bb.h * .3;
-      g.save(); g.translate(x, cy); g.scale(rw / ry, 1); var r = g.createRadialGradient(0, -ry * .25, 0, 0, 0, ry);
-      r.addColorStop(0, 'rgba(255,236,205,1)'); r.addColorStop(.45, 'rgba(255,228,190,.65)'); r.addColorStop(1, 'rgba(255,220,170,0)');
-      g.fillStyle = r; g.globalCompositeOperation = 'lighter'; g.fillRect(-ry, -ry, ry * 2, ry * 2); g.restore();
-      var t2 = g.createLinearGradient(0, hy, 0, cy); t2.addColorStop(0, 'rgba(255,236,205,.35)'); t2.addColorStop(1, 'rgba(255,236,205,0)'); g.fillStyle = t2; g.beginPath(); g.moveTo(x - 12, hy); g.lineTo(x + 12, hy); g.lineTo(x + rw * .7, cy); g.lineTo(x - rw * .7, cy); g.closePath(); g.fill(); }
-    var b = mk(), bg = cx2(b); glow(bg, c, '#FFE4BE', 40, 1, 0, 0, 'source-over'); bg.globalCompositeOperation = 'lighter'; bg.globalAlpha = .6; bg.drawImage(c, 0, 0);
-    return { c: b, xs: list, hy: hy };
-  }
-  function fixtures(g, xs, hy) { xs.forEach(function (x) { g.save(); g.fillStyle = '#121214'; rrect(g, x - 14, hy - 62, 28, 10, 3); g.fill(); g.strokeStyle = '#121214'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, hy - 54); g.lineTo(x, hy - 14); g.stroke();
-    g.fillStyle = '#1B1B1E'; rrect(g, x - 17, hy - 16, 34, 18, 5); g.fill(); g.fillStyle = 'rgba(255,240,215,.95)'; g.beginPath(); g.ellipse(x, hy + 2, 12, 3, 0, 0, 7); g.fill(); g.restore(); }); }
-
-  // ---------- render ----------
-  var lastDesc = '';
-  function render() {
-    var t = (S.text || '').trim() || 'NEW TR SIGN', L = layout(t), bb = L.bb, night = S.night;
-    var mask = textMask(L, t, 800), scene = mk(), sg = cx2(scene);
-    var wl = mk(), wg = cx2(wl); wg.drawImage(wall(S.wall), 0, 0); if (!night) sunlight(wg);
-    var WLm = night ? lightBase(S.wall === 'dark' ? '#33353C' : '#2A2C33') : null, wlg = WLm && cx2(WLm);
-    var layer = mk(), lg = cx2(layer), LLm = night ? lightBase('#31333A') : null, llg = LLm && cx2(LLm);
-    var emis = mk(), eg = cx2(emis), pre = mk(), pg = cx2(pre), d, s2, ty = S.type;
-
-    if (ty === 'front') {
-      var o = S.front, lt = LT[o.light], acr = o.edge === 'acrylic'; d = (acr ? 3 : 5) * PXCM * K; s2 = sil(mask, d);
-      var retTex = acr ? null : painted(o.ret === 'white' ? '#E9E8E4' : '#202022');
-      var er = erode(mask, 2.6), inner = erode(mask, 7), lit = night ? lt[1] : mix(lt[1], lt[3], .18);
-      if (!night) dropShadow(pg, s2, 10, 15, 16, .3);
-      if (night) { glow(wlg, s2, lt[2], 200, .4); glow(wlg, s2, lt[2], 60, acr ? .55 : .35); }
-      if (!acr) { body(lg, mask, null, retTex, d); if (night) { glow(llg, s2, lt[2], 24, .9); glow(llg, s2, lt[2], 60, .5); } }
-      else { var sideC = mix(lit, lt[2], .3); body(eg, mask, null, tint(mask, sideC), d, tint(mask, mix(sideC, lt[2], .3))); }
-      // face: lit acrylic, brightest in the middle
-      eg.drawImage(tint(mask, mix(lit, lt[2], .22)), 0, 0);
-      glow(eg, er, lit, 5, 1, 0, 0, 'source-over'); eg.drawImage(tint(inner, lit), 0, 0);
-      if (!acr) { var trim = mk(), tg = cx2(trim); tg.drawImage(mask, 0, 0); tg.globalCompositeOperation = 'destination-out'; tg.drawImage(er, 0, 0); eg.drawImage(tint(trim, o.ret === 'white' ? (night ? '#C9C9C6' : '#F1F0EC') : '#1A1A1C'), 0, 0); }
-      if (night) { glow(eg, mask, lt[2], 6, .4); glow(eg, acr ? s2 : mask, lt[2], acr ? 20 : 22, acr ? .45 : .3); if (acr) glow(eg, s2, lt[2], 60, .3); }
-      else { glow(eg, acr ? s2 : mask, lt[2], 10, acr ? .45 : .25); if (acr) glow(eg, s2, lt[2], 28, .25); }
-    } else if (ty === 'halo') {
-      var h = S.halo, lc = HL[h.light][1]; d = 4 * PXCM * K;
-      var face = h.mat === 'zinc' ? painted(ZN[h.zinc][1]) : (h.fin === 'mirror' ? mirror(h.ss, bb) : brushed(h.ss, bb));
-      var rt = h.mat === 'zinc' ? painted(mix(ZN[h.zinc][1], '#000000', .15)) : darker(face, .25);
-      var pin = h.mount === 'pin'; s2 = sil(mask, d);
-      if (!pin) { var P = panelBox(bb, 45); }
-      if (!night) {
-        if (pin) dropShadow(pg, s2, 26, 34, 22, .3); else { var pm0 = acrylicPanel(pg, P, false); dropShadow(pg, s2, 7, 10, 10, .28); }
-        body(lg, mask, face, rt, d); hilite(lg, mask, h.mat === 'zinc' && h.zinc === 'black' ? .25 : .5);
-        var hd = mk(), hdg = cx2(hd); [[8, .9], [24, .6], [70, .3]].forEach(function (q) { glow(hdg, s2, lc, q[0], q[1], 4, 6); }); if (!pin) { hdg.globalCompositeOperation = 'destination-in'; hdg.drawImage(panelMask(P), 0, 0); } emis._under = hd;
-      } else {
-        if (pin) { [[8, 1], [20, 1], [44, 1], [100, .75], [200, .4]].forEach(function (q) { glow(wlg, s2, lc, q[0], q[1], 4, 6); }); }
-        else {
-          var pmk = panelMask(P), pl = mk(), plg = cx2(pl);
-          [[8, 1], [22, 1], [48, .75], [110, .25]].forEach(function (q) { glow(plg, s2, lc, q[0], q[1], 4, 6); });
-          plg.globalCompositeOperation = 'destination-in'; plg.drawImage(pmk, 0, 0);
-          wlg.globalCompositeOperation = 'lighter'; wlg.drawImage(pl, 0, 0); wlg.globalCompositeOperation = 'source-over';
-          glow(wlg, pmk, lc, 30, .3); glow(wlg, pmk, lc, 110, .2);
-        }
-        body(lg, mask, face, rt, d); glow(llg, s2, lc, 10, .25);
-                if (!pin) { acrylicPanel(pg, P, true, lc); var eL = mk(), eLg = cx2(eL); eLg.lineWidth = 2; eLg.strokeStyle = rgba(lc, .55); rrect(eLg, P.x + 1.5, P.y + 1.5, P.w - 3, P.h - 3, 11); eLg.stroke(); glow(eg, eL, lc, 10, .5); eg.globalAlpha = .5; eg.drawImage(eL, 0, 0); eg.globalAlpha = 1; }
-      }
-    } else if (ty === 'neon') {
-      var nc = NE[S.neon.color], tube = textMask(L, t, 300), core = textMask(L, t, 100), P2 = panelBox(bb, 38);
-      if (!night) { acrylicPanel(pg, P2, false); dropShadow(lg, tube, 6, 9, 8, .3); glow(eg, tube, nc[1], 22, .35); glow(eg, tube, nc[1], 7, .6); eg.drawImage(tint(tube, mix(nc[1], nc[2], .25)), 0, 0); eg.globalAlpha = .85; eg.drawImage(tint(core, mix(nc[1], '#ffffff', .5)), 0, 0); eg.globalAlpha = 1; }
-      else {
-        glow(wlg, tube, nc[1], 240, .7); glow(wlg, tube, nc[1], 80, .8);
-        acrylicPanel(pg, P2, true, nc[1]);
-        glow(eg, tube, nc[1], 60, .9); glow(eg, tube, nc[1], 22, 1); glow(eg, tube, nc[1], 8, 1);
-        eg.drawImage(tint(tube, nc[1]), 0, 0); eg.globalAlpha = .8; eg.drawImage(tint(core, mix(nc[1], '#ffffff', .45)), 0, 0); eg.globalAlpha = 1;
-      }
-      s2 = tube;
-    } else {
-      var u = S.unlit, m = u.mat, fc, rc, flush = m === 'pw' || m === 'ac';
-      d = (m === 'pw' ? u.pw / 10 : m === 'ac' ? u.aw / 10 : 3) * PXCM * K * (flush ? 1.6 : 1);
-      if (m === 'zinc') { fc = painted(ZN[u.zinc][1]); rc = painted(mix(ZN[u.zinc][1], '#000000', .18)); }
-      else if (m === 'ss') { fc = u.fin === 'mirror' ? mirror(u.ss, bb) : brushed(u.ss, bb); rc = darker(fc, .28); }
-      else if (m === 'pw') { fc = plas(bb); rc = painted('#DAD9D3'); }
-      else { fc = gloss(AC[u.ac][1], bb); rc = painted(mix(AC[u.ac][1], u.ac === 'white' ? '#cfcfcf' : '#000000', .2)); }
-      s2 = sil(mask, d);
-      dropShadow(pg, s2, flush ? 5 : 16, flush ? 8 : 22, flush ? 8 : 16, night ? .45 : .32);
-      body(lg, mask, fc, rc, d); hilite(lg, mask, m === 'ac' || m === 'ss' ? .6 : .35);
-      if (night) { var sp = spots(bb); wlg.globalCompositeOperation = 'lighter'; wlg.drawImage(sp.c, 0, 0); llg.globalCompositeOperation = 'lighter'; llg.drawImage(sp.c, 0, 0); llg.drawImage(sp.c, 0, 0); var fx = mk(); fixtures(cx2(fx), sp.xs, sp.hy); emis._fx = fx; }
-    }
-
-    // composite
-    if (night) multiplyInto(wl, WLm);
-    sg.drawImage(wl, 0, 0);
-    if (night && ty !== 'neon') { var pre2 = mk(); cx2(pre2).drawImage(pre, 0, 0); multiplyInto(pre2, WLm, pre); sg.drawImage(pre2, 0, 0); } else sg.drawImage(pre, 0, 0);
-    if (night) multiplyInto(layer, LLm, ty === 'neon' ? layer : sil(mask, d || 0));
-    if (emis._under) { sg.save(); sg.globalCompositeOperation = 'screen'; sg.drawImage(emis._under, 0, 0); sg.restore(); }
-    sg.drawImage(layer, 0, 0);
-    if (!night && ty !== 'unlit') sg.drawImage(emis, 0, 0);
-    if (night) { sg.save(); sg.globalCompositeOperation = 'lighter'; sg.drawImage(emis, 0, 0); sg.restore(); if (emis._fx) sg.drawImage(emis._fx, 0, 0); }
-    vignette(sg, night ? .42 : .22);
-    X.clearRect(0, 0, W, H); X.drawImage(scene, 0, 0);
-    update();
-  }
-
-  // ---------- UI ----------
-  var opts = root.querySelector('.ltopts'), desc = root.querySelector('.ltdesc'), sum = root.querySelector('.ltsum'), cta = root.querySelector('.ltcta'), dn = root.querySelectorAll('[data-dn]'), more = root.querySelector('.ltmore');
-  function chips(label, key, list, cur, sw) {
+  var opts = root.querySelector('.ltopts'), desc = root.querySelector('.ltdesc'), sum = root.querySelector('.ltsum'), cta = root.querySelector('.ltcta'), dn = root.querySelectorAll('[data-dn]'), more = root.querySelector('.ltmore'), lastDesc = '';
+  function chips(label, k, list, cur, sw) {
     var h = '<div class="lto"><div class="ltol">' + label + '</div><div class="ltoc' + (sw ? ' sw' : '') + '">';
-    list.forEach(function (it) { var on = String(it[0]) === String(cur); h += '<button type="button" data-o="' + key + '" data-v="' + it[0] + '" aria-pressed="' + on + '"' + (sw ? ' title="' + it[1] + '" aria-label="' + it[1] + '"' : '') + '>' + (sw ? '<i style="background:' + it[2] + '"></i>' : '') + (sw && !it[3] ? '' : '<span>' + it[1] + '</span>') + '</button>'; });
+    list.forEach(function (it) { var on = String(it[0]) === String(cur); h += '<button type="button" data-o="' + k + '" data-v="' + it[0] + '" aria-pressed="' + on + '">' + (sw ? '<i style="background:' + it[2] + '"></i>' : '') + '<span>' + it[1] + '</span></button>'; });
     return h + '</div></div>';
   }
-  function L2(o, f) { return Object.keys(o).map(function (k) { return [k, o[k][0], f ? f(o[k]) : o[k][1], 1]; }); }
-  function swl(o, ci) { return Object.keys(o).map(function (k) { return [k, o[k][0], o[k][ci || 1]]; }); }
+  function L2(o) { return Object.keys(o).map(function (k) { return [k, o[k][0], o[k][1]]; }); }
   function build() {
     var t = S.type, h = '';
     if (t === 'front') { var o = S.front;
       h += chips('ขอบตัวอักษร', 'front.edge', [['zinc', 'ซิงค์ทำสี'], ['acrylic', 'อะคริลิก']], o.edge);
-      h += chips('สีไฟหน้า', 'front.light', L2(LT, function (v) { return v[1]; }), o.light, 1);
+      h += chips('สีไฟหน้า', 'front.light', L2(LT), o.light, 1);
       if (o.edge === 'zinc') h += chips('สีขอบ', 'front.ret', [['white', 'ขาว'], ['black', 'ดำ']], o.ret);
     } else if (t === 'halo') { var a = S.halo;
       h += chips('วัสดุ', 'halo.mat', [['ss', 'สแตนเลส'], ['zinc', 'ซิงค์ทำสี']], a.mat);
-      if (a.mat === 'ss') { h += chips('สี', 'halo.ss', L2(SS, function (v) { return v[2]; }), a.ss, 1); h += chips('ผิว', 'halo.fin', [['mirror', 'เงา'], ['hl', 'แฮร์ไลน์ (HL)']], a.fin); }
+      if (a.mat === 'ss') { h += chips('สี', 'halo.ss', L2(SS), a.ss, 1); h += chips('ผิว', 'halo.fin', [['mirror', 'เงา'], ['hl', 'แฮร์ไลน์ (HL)']], a.fin); }
       else h += chips('สี', 'halo.zinc', L2(ZN), a.zinc, 1);
       h += chips('การติดตั้ง', 'halo.mount', [['pin', 'ขาหมุด ลอยจากผนัง'], ['acrylic', 'รองหลังอะคริลิก']], a.mount);
       h += chips('สีไฟ', 'halo.light', L2(HL), a.light, 1);
     } else if (t === 'neon') {
-      h += chips('สีไฟ', 'neon.color', Object.keys(NE).map(function (k) { return [k, NE[k][0], NE[k][2]]; }), S.neon.color, 1);
+      h += chips('สีไฟ', 'neon.color', L2(NE), S.neon.color, 1);
     } else { var u = S.unlit;
       h += chips('วัสดุ', 'unlit.mat', [['ss', 'สแตนเลส'], ['zinc', 'ซิงค์ทำสี'], ['ac', 'อะคริลิก'], ['pw', 'พลาสวูด']], u.mat);
-      if (u.mat === 'ss') { h += chips('สี', 'unlit.ss', L2(SS, function (v) { return v[2]; }), u.ss, 1); h += chips('ผิว', 'unlit.fin', [['mirror', 'เงา'], ['hl', 'แฮร์ไลน์ (HL)']], u.fin); }
+      if (u.mat === 'ss') { h += chips('สี', 'unlit.ss', L2(SS), u.ss, 1); h += chips('ผิว', 'unlit.fin', [['mirror', 'เงา'], ['hl', 'แฮร์ไลน์ (HL)']], u.fin); }
       if (u.mat === 'zinc') h += chips('สี', 'unlit.zinc', L2(ZN), u.zinc, 1);
       if (u.mat === 'ac') { h += chips('สี', 'unlit.ac', L2(AC), u.ac, 1); h += chips('ความหนา', 'unlit.aw', AW.map(function (v) { return [v, v + ' มม.']; }), u.aw); }
       if (u.mat === 'pw') h += chips('ความหนา', 'unlit.pw', PW.map(function (v) { return [v, v + ' มม.']; }), u.pw);
     }
-    h += chips('ผนัง', 'wall', Object.keys(WL).map(function (k) { return [k, WL[k][0]]; }), S.wall);
     opts.innerHTML = h;
     root.querySelectorAll('[data-lt]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lt') === t); });
   }
   function summary() {
     var t = S.type, s;
-    if (t === 'front') s = 'ตัวอักษรไฟออกหน้า ขอบ' + (S.front.edge === 'zinc' ? 'ซิงค์ทำสี' + ZN[S.front.ret === 'white' ? 'white' : 'black'][0] : 'อะคริลิก') + ' ไฟสี' + LT[S.front.light][0];
+    if (t === 'front') s = 'ตัวอักษรไฟออกหน้า ขอบ' + (S.front.edge === 'zinc' ? 'ซิงค์ทำสี' + (S.front.ret === 'white' ? 'ขาว' : 'ดำ') : 'อะคริลิก') + ' ไฟสี' + LT[S.front.light][0];
     else if (t === 'halo') { var a = S.halo; s = 'ตัวอักษรไฟออกหลัง ' + (a.mat === 'ss' ? 'สแตนเลส' + SS[a.ss][0] + (a.fin === 'mirror' ? 'เงา' : ' HL') : 'ซิงค์ทำสี' + ZN[a.zinc][0]) + (a.mount === 'pin' ? ' ขาหมุดลอย' : ' รองหลังอะคริลิก') + ' ไฟ' + HL[a.light][0]; }
     else if (t === 'neon') s = 'ป้ายไฟนีออนเฟล็กซ์ สี ' + NE[S.neon.color][0] + ' บนอะคริลิกใส';
     else { var u = S.unlit; s = 'ตัวอักษรไม่มีไฟ ' + (u.mat === 'ss' ? 'สแตนเลส' + SS[u.ss][0] + (u.fin === 'mirror' ? 'เงา' : ' HL') : u.mat === 'zinc' ? 'ซิงค์ทำสี' + ZN[u.zinc][0] : u.mat === 'ac' ? 'อะคริลิก' + AC[u.ac][0] + ' หนา ' + u.aw + ' มม.' : 'พลาสวูด หนา ' + u.pw + ' มม.'); }
     return s;
   }
   var NOTE = {
-    front: { zinc: 'ขอบเป็นซิงค์ทำสี ไฟออกเฉพาะหน้าตัวอักษร ขอบทึบไม่มีแสง ตัวหนังสือดูคม อ่านง่ายจากไกล', acrylic: 'ขอบเป็นอะคริลิก ไฟออกทั้งหน้าและด้านข้าง ตัวอักษรดูสว่างฟุ้งกว่าแบบขอบซิงค์' },
-    halo: { pin: 'ตัวอักษรยึดขาหมุดลอยจากผนัง ไฟซ่อนด้านหลัง ส่องกระทบผนังเป็นรัศมีรอบตัวอักษร', acrylic: 'ติดตัวอักษรบนแผ่นอะคริลิกใสก่อนติดผนัง แสงด้านหลังรวมกันเป็นแผง แบบงาน Urban Music Bar ของเรา' },
-    neon: 'เส้นไฟนีออนเฟล็กซ์ดัดตามตัวอักษร ติดบนแผ่นอะคริลิกใส สีสด เหมาะกับในร้าน คาเฟ่ บาร์ ตอนปิดไฟจะเห็นสีของเส้นไฟ',
-    unlit: { ss: 'สแตนเลสเงาสะท้อนเหมือนกระจก แบบแฮร์ไลน์ (HL) เป็นเส้นขนแมว ดูเรียบหรู ไม่เห็นรอยนิ้วมือชัด', zinc: 'ซิงค์ทำสีได้ตามสีแบรนด์ ราคาคุ้มค่า ใช้ได้ทั้งในและนอกอาคาร', ac: 'อะคริลิกผิวมันวาว มีหลายสี ยิ่งหนาตัวอักษรยิ่งดูมีมิติ', pw: 'พลาสวูดน้ำหนักเบา ราคาประหยัด ทำสีได้ เหมาะกับงานในอาคาร' }
+    front: { zinc: 'ขอบเป็นซิงค์ทำสี ใส่ไฟไว้ด้านใน แล้วปิดหน้าด้วยอะคริลิกพอดีขอบ หน้าเรียบ ไฟออกเฉพาะด้านหน้า ขอบทึบ ตัวหนังสือคม อ่านง่ายจากไกล', acrylic: 'ตัวอักษรอะคริลิกทั้งตัว ไฟออกทั้งหน้าและด้านข้าง ตัวอักษรสว่างทั้งตัว' },
+    halo: { pin: 'ตัวอักษรยึดขาหมุดลอยจากผนัง ไฟซ่อนด้านหลัง ส่องกระทบผนังเป็นรัศมีรอบตัวอักษร', acrylic: 'ติดตัวอักษรบนแผ่นอะคริลิกก่อนติดผนัง แสงด้านหลังรวมกันเป็นแผง แบบงาน Urban Music Bar ของเรา' },
+    neon: 'เส้นไฟนีออนเฟล็กซ์ดัดตามตัวอักษร ติดบนแผ่นอะคริลิกใส สีสด เหมาะกับในร้าน คาเฟ่ บาร์',
+    unlit: { ss: 'สแตนเลสเงาสะท้อนเหมือนกระจก แบบแฮร์ไลน์ (HL) เป็นเส้นขนแมว ดูเรียบหรู', zinc: 'ซิงค์ทำสีได้ตามสีแบรนด์ ใช้ได้ทั้งในและนอกอาคาร', ac: 'อะคริลิกผิวมันวาว มีหลายสี ยิ่งหนาตัวอักษรยิ่งดูมีมิติ', pw: 'พลาสวูดน้ำหนักเบา ราคาประหยัด ทำสีได้ เหมาะกับงานในอาคาร' }
   };
-  var LINK = { front: '#ty-front', halo: '#ty-halo', neon: '#ty-neon', ss: '#work', zinc: '#ty-zinc', ac: '#ty-acrylic', pw: '#work' };
+  var LINK = { front: 'works/', halo: 'works/urban-music-bar/', neon: '#ty-neon', ss: '#work', zinc: '#ty-zinc', ac: '#ty-acrylic', pw: '#work' };
   function update() {
     var t = S.type, s = summary(), n = t === 'front' ? NOTE.front[S.front.edge] : t === 'halo' ? NOTE.halo[S.halo.mount] : t === 'neon' ? NOTE.neon : NOTE.unlit[S.unlit.mat];
-    if (t === 'unlit' && S.night) n += ' ตอนกลางคืนต้องมีสปอตไลท์ส่อง ไม่อย่างนั้นจะมองไม่เห็น';
+    if (t === 'unlit' && S.night) n += ' ตอนกลางคืนต้องมีสปอตไลท์ส่อง';
     desc.textContent = n; sum.textContent = s;
     more.setAttribute('href', t === 'unlit' ? LINK[S.unlit.mat] : LINK[t]);
-    var msg = 'สวัสดีครับ สนใจ' + s + ' ข้อความ "' + ((S.text || '').trim() || 'NEW TR SIGN') + '" อยากสอบถามราคาครับ';
-    cta.setAttribute('href', 'https://line.me/R/oaMessage/%40newtr.sign/?text=' + encodeURIComponent(msg));
-    cv.setAttribute('aria-label', 'ภาพจำลอง ' + s + (S.night ? ' ตอนกลางคืน' : ' ตอนกลางวัน'));
+    cta.setAttribute('href', 'https://line.me/R/oaMessage/%40newtr.sign/?text=' + encodeURIComponent('สวัสดีครับ สนใจ' + s + ' อยากสอบถามราคาครับ'));
+    img.setAttribute('alt', 'ภาพจำลอง ' + s + (S.night ? ' ตอนกลางคืน' : ' ตอนกลางวัน'));
     dn.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-dn') === (S.night ? 'n' : 'd'))); });
+    show();
     if (s !== lastDesc) { lastDesc = s; clearTimeout(update.tk); update.tk = setTimeout(function () { if (window.ntrTrack) window.ntrTrack('mat', 'ตัวจำลอง: ' + s); }, 1500); }
   }
-  var pend = 0; function go() { if (pend) return; pend = 1; requestAnimationFrame(function () { pend = 0; render(); }); }
   root.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || !root.contains(b)) return;
-    if (b.hasAttribute('data-lt')) { S.type = b.getAttribute('data-lt'); S.night = false; build(); go(); return; }
-    if (b.hasAttribute('data-dn')) { S.night = b.getAttribute('data-dn') === 'n'; go(); return; }
+    if (b.hasAttribute('data-lt')) { S.type = b.getAttribute('data-lt'); build(); update(); return; }
+    if (b.hasAttribute('data-dn')) { S.night = b.getAttribute('data-dn') === 'n'; update(); return; }
     var k = b.getAttribute('data-o'); if (!k) return; var v = b.getAttribute('data-v'), p = k.split('.');
     if (/^\d+$/.test(v)) v = +v;
-    if (p.length === 1) S[p[0]] = v; else S[p[0]][p[1]] = v;
-    build(); go();
+    S[p[0]][p[1]] = v; build(); update();
   });
-  var inp = root.querySelector('.ltin'), tk; inp.addEventListener('input', function () { clearTimeout(tk); tk = setTimeout(function () { S.text = inp.value.slice(0, 22); go(); }, 120); });
-  build();
-  var f = document.fonts; if (f && f.load) Promise.all([f.load('800 100px Prompt', 'NEW TR SIGN ป้าย'), f.load('300 100px Prompt', 'NEW TR SIGN ป้าย'), f.load('100 100px Prompt', 'NEW TR SIGN ป้าย')]).then(go, go); else go();
-  if (f && f.addEventListener) f.addEventListener('loadingdone', go);
-  window.__ltsim = { S: S, render: render, build: build };
+  build(); update();
+  window.__ltsim = { S: S, key: key };
 }
 componentWillUnmount() { cancelAnimationFrame(this._raf); }
 }
