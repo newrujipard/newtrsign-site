@@ -911,7 +911,7 @@ ltsim() {
   function go3d() {
     if (go3d.d) return; go3d.d = 1;
     var c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return;
-    import('/assets/3d/lt3d.js?v=1').then(function (m) {
+    import('/assets/3d/lt3d.js?v=2').then(function (m) {
       v3 = m.mount(ph); ph.classList.add('is3d'); v3.set(spec());
       var rs = document.createElement('button'); rs.type = 'button'; rs.className = 'lt3r'; rs.textContent = 'มุมตรง'; rs.onclick = function () { v3.reset(); }; ph.appendChild(rs);
       setTimeout(function () { v3.hint(); }, 700);
