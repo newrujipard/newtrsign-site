@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
 ::selection{background:#80011F;color:#fff}
 #types .tyen{font-size:14px !important;color:#6B635B !important}
 #types .lt{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:#1A1614;border-radius:10px;overflow:hidden;overflow:clip;margin:8px 0 28px;color:#eee}
-#types .ltph{position:relative;position:sticky;top:69px;z-index:2;background:#120F0D;align-self:start}
+#types .ltph{position:relative;background:#120F0D;align-self:start}#types .ltmain{display:contents}
 #types .ltph canvas{display:block;width:100%;height:auto;aspect-ratio:16/10}
 #types .ltdn{position:absolute;right:12px;top:12px;display:flex;background:rgba(0,0,0,.55);border-radius:999px;padding:3px}
 #types .ltdn button{border:0;background:none;color:#ddd;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}
@@ -92,7 +92,7 @@ a:focus-visible,button:focus-visible,label:focus-visible,[tabindex]:focus-visibl
 #types .ltcta:hover{background:#fff}
 #types .ltmore{color:#fff;font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
 #types .lt button:focus-visible,#types .lt a:focus-visible{outline:2px solid #F5EFE4;outline-offset:2px}
-@media (max-width:860px){#types .lt{grid-template-columns:1fr;grid-template-areas:'ph' 'side' 'info';grid-template-rows:auto}#types .ltinfo{padding:0 16px 22px}#types .ltside{padding-bottom:16px!important}#types .ltph{top:123px}#types .ltside{padding:18px 16px 20px}#types .ltside h3{font-size:21px}#types .ltdn button{font-size:13px;padding:6px 11px;min-height:34px}#types .ltnote{font-size:11px;left:10px;bottom:8px}}
+@media (max-width:860px){#types .lt{grid-template-columns:1fr;grid-template-areas:'ph' 'side' 'info';grid-template-rows:auto}#types .ltinfo{padding:0 16px 22px}#types .ltside{padding-bottom:16px!important}#types .lt{display:block}#types .ltmain{display:block}#types .ltph{position:sticky;top:123px;z-index:2}#types .ltside{padding:18px 16px 20px}#types .ltside h3{font-size:21px}#types .ltdn button{font-size:13px;padding:6px 11px;min-height:34px}#types .ltnote{font-size:11px;left:10px;bottom:8px}}
 @media (min-width:601px){#types .tyb p{font-size:16px}}
 @media (max-width:600px){#types .tyb p{font-size:14px !important}}
 </style>
@@ -241,7 +241,7 @@ section[id]{scroll-margin-top:72px}
       </div>
     </div>
 
-    <div class="lt" id="ltsim">
+    <div class="lt" id="ltsim"><div class="ltmain">
       <div class="ltph"><canvas role="img" aria-label="ภาพจำลองป้ายตัวอักษร"></canvas><div class="ltdn" role="group" aria-label="เวลา"><button type="button" data-dn="d" aria-pressed="false">กลางวัน</button><button type="button" data-dn="n" aria-pressed="true">กลางคืน</button></div><span class="ltnote">ภาพจำลองเพื่อเทียบแบบ สีและผิวจริงต่างไปตามแสงหน้างาน</span></div>
       <div class="ltside">
         <h3>ลองแต่งป้ายของคุณ</h3>
@@ -249,7 +249,7 @@ section[id]{scroll-margin-top:72px}
         <input class="ltin" type="text" maxlength="22" value="NEW TR SIGN" aria-label="ข้อความบนป้าย" placeholder="พิมพ์ชื่อร้าน">
         <div class="ltbs" role="group" aria-label="แบบไฟ"><button type="button" class="ltb" data-lt="front" aria-pressed="true">ไฟออกหน้า</button><button type="button" class="ltb" data-lt="halo" aria-pressed="false">ไฟออกหลัง</button><button type="button" class="ltb" data-lt="neon" aria-pressed="false">นีออนเฟล็กซ์</button><button type="button" class="ltb" data-lt="unlit" aria-pressed="false">ไม่มีไฟ</button></div>
         <div class="ltopts"></div>
-      </div>
+      </div></div>
       <div class="ltinfo" aria-live="polite"><p class="ltsum"></p><p class="ltdesc"></p>
           <div class="ltact"><a class="ltcta" href="https://lin.ee/VweAJV2">ถามราคาแบบนี้ทาง LINE</a><a class="ltmore" href="#ty-front">ดูรูปงานจริง →</a></div></div>
     </div>
