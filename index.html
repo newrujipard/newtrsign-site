@@ -520,7 +520,7 @@ section[id]{scroll-margin-top:72px}
 </div>
 <div class="lqf">
     <div class="lqok" role="status"></div>
-    <button type="button" class="lqgo">คัดลอกข้อความ แล้วเปิด LINE</button>
+    <button type="button" class="lqgo">ส่งข้อความนี้ทาง LINE</button>
     <button type="button" class="lqskip">ข้าม ไปที่ LINE เลย</button>
 </div>
 </dialog>
@@ -633,6 +633,7 @@ extras3() {
   const A = { type: '', place: '', when: '', logo: '' }; let ctx = '', dirty = false;
   const build = () => { const L = ['สวัสดีครับ สนใจทำป้ายครับ'];
     if (ctx) L.push('แบบที่ดูจากเว็บ: ' + ctx);
+    { const q = quiz(); if (q) L.push(q); }
     if (A.type) L.push('ประเภทป้าย: ' + A.type); if (A.place) L.push('ติดที่: ' + A.place);
     if (A.when) L.push('ต้องการใช้: ' + A.when); if (A.logo) L.push('โลโก้/แบบ: ' + A.logo);
     if (sz.value.trim()) L.push('ขนาด/พื้นที่: ' + sz.value.trim());
@@ -644,8 +645,14 @@ extras3() {
   sz.addEventListener('input', upd); tx.addEventListener('input', () => { dirty = true; });
   const copy = (t) => { try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(() => true, () => fb(t)); } catch (e) {} return Promise.resolve(fb(t)); };
   const fb = (t) => { try { tx.value = t; tx.focus(); tx.select(); return document.execCommand('copy'); } catch (e) { return false; } };
+  const OA = 'https://line.me/R/oaMessage/%40newtr.sign/?text=';
+  const toast = (m) => { let t = document.getElementById('lqtoast'); if (!t) { t = document.createElement('div'); t.id = 'lqtoast'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,440px);background:#1F1A17;color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.3);text-align:center'; document.body.appendChild(t); } t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => { t.style.display = 'none'; }, 6000); };
+  const send = (t) => { copy(t); const u = OA + encodeURIComponent(t); const w = window.open(u, '_blank'); if (w) { try { w.opener = null; } catch (e) {} } else location.href = u;
+    toast('กำลังเปิด LINE @newtr.sign ข้อความพิมพ์ไว้ให้แล้ว กดส่งได้เลย (คัดลอกไว้ให้ด้วย ถ้าข้อความไม่ขึ้นให้กดค้างแล้วเลือก วาง)'); };
+  const quiz = () => { const r = document.getElementById('qzr'); if (!r || !r.textContent.trim()) return ''; const p = [...r.querySelectorAll('.qzpick a')].map(x => x.textContent); const on = [...document.querySelectorAll('#qz .qzo button[aria-pressed=true]')].map(b => b.textContent.trim()); return on.length ? 'คำตอบ: ' + on.join(', ') + (p.length ? ' | แบบที่แนะนำ: ' + p.join(' / ') : '') : ''; };
+  const textOf = (a) => { const h = a.getAttribute('href') || ''; const i = h.indexOf('?text='); if (i < 0) return ''; try { return decodeURIComponent(h.slice(i + 6)); } catch (e) { return ''; } };
   const go = () => { const w = window.open(ADD, '_blank'); if (w) { try { w.opener = null; } catch (e) {} } else location.href = ADD; };
-  d.querySelector('.lqgo').addEventListener('click', () => { const t = tx.value; copy(t).then(r => { ok.style.display = 'block'; ok.textContent = r ? 'คัดลอกแล้ว ✓ แอดเพื่อน @newtr.sign แล้วกดค้างในช่องแชท เลือก "วาง" ส่งรูปหน้างานตามมาได้เลย' : 'คัดลอกอัตโนมัติไม่ได้ กดค้างที่ข้อความด้านบนเพื่อคัดลอก แล้วแอดไลน์ @newtr.sign'; setTimeout(go, r ? 500 : 2500); }); });
+  d.querySelector('.lqgo').addEventListener('click', () => { send(tx.value); d.close(); });
   d.querySelector('.lqskip').addEventListener('click', go);
   d.querySelector('.lqx').addEventListener('click', () => d.close());
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
@@ -660,7 +667,12 @@ extras3() {
     d.querySelectorAll('.lqo[data-k=type] button').forEach(b => { const on = !!pre && b.textContent === pre; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     A.type = pre; dirty = false; ok.style.display = 'none'; upd();
     if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); };
-  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href*="lin.ee/VweAJV2"],a[href*="line.me/R/oaMessage"]'); if (!a) return; e.preventDefault(); open(a); }, true);
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href*="lin.ee/VweAJV2"],a[href*="line.me/R/oaMessage"]'); if (!a || d.contains(a)) return; e.preventDefault();
+    let t = textOf(a); const card = a.closest('.ty');
+    if (!t && card) { const h = card.querySelector('h3'); if (h) t = 'สวัสดีครับ สนใจ' + h.textContent.trim() + ' อยากสอบถามราคาครับ'; }
+    if (!t && quiz()) t = 'สวัสดีครับ สนใจทำป้ายครับ';
+    if (t) { const q = quiz(); if (q && t.indexOf('คำตอบ:') < 0 && !a.classList.contains('qzline')) t += '\n' + q; t += '\n(จะส่งรูปหน้างานตามมาครับ)'; send(t); return; }
+    open(a); }, true);
 }
 extras2() {
   if (this._x2) return; const w = document.getElementById('work'), m = document.getElementById('materials'); if (!w || !m) return; this._x2 = true;
